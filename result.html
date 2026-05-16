@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Results</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; min-height: 100vh; overflow-x: hidden; scroll-behavior: smooth; margin: 0; padding: 0; }
+    body {
+      font-family: 'Nunito', 'Segoe UI', sans-serif;
+      color: #fff;
+      background: radial-gradient(circle at center, #0a1422 0%, #000 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+    }
+    .quiz-results {
+      max-width: 800px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .quiz-results h2 { font-size: 2.2rem; margin-bottom: 10px; color: #fff; text-shadow: 0 0 20px rgba(0, 122, 130, 0.3); }
+    #result-bars {
+      max-width: 550px;
+      width: 100%;
+      margin: 40px auto;
+    }
+    .result-item { margin-bottom: 22px; text-align: left; }
+    .result-label { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.95rem; font-weight: 600; text-transform: capitalize; }
+    .result-bar-bg { background: rgba(255,255,255,0.1); height: 10px; border-radius: 5px; overflow: hidden; box-shadow: inset 0 1px 3px rgba(0,0,0,0.3); }
+    .result-bar-fill { 
+      height: 100%; 
+      background: linear-gradient(90deg, #005a61, #007A82, #00b4c1); 
+      width: 0; 
+      transition: width 1.2s cubic-bezier(0.1, 0, 0.1, 1);
+      box-shadow: 0 0 12px rgba(0, 122, 130, 0.5);
+      border-radius: 5px;
+    }
+    .dominant-category { font-size: 1.8rem; color: #00c2cf; font-weight: 700; margin-bottom: 12px; text-transform: capitalize; letter-spacing: 0.02em; }
+    .category-desc { font-style: italic; color: #B0B0B0; margin-bottom: 30px; line-height: 1.6; font-size: 1.1rem; max-width: 650px; }
+    .start-btn {
+      display: inline-block;
+      width: 280px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      background: #007A82;
+      color: #fff;
+      padding: 15px 30px;
+      border-radius: 999px;
+      font-weight: 700;
+      border: none;
+      margin-top: 10px;
+      box-shadow: 0 4px 15px rgba(0, 122, 130, 0.3);
+    }
+    .start-btn:hover { transform: translateY(-3px); background: #00939d; box-shadow: 0 8px 25px rgba(0, 122, 130, 0.5); }
+    .start-btn:active { transform: translateY(1px); }
+  </style>
+</head>
+<body>
+  <div class="quiz-results">
+    <h2>Your Results</h2>
+    <div id="dominant-result" class="dominant-category"></div>
+    <div id="category-explanation" class="category-desc"></div>
+    <div id="result-bars"></div>
+    <a href="quiz.html" class="start-btn">Restart Quiz</a>
+  </div>
+  <script>
+    const categoryExplanations = {
+      insecurity: "You often find yourself doubting your worth or abilities. Remember that your value isn't defined by comparisons to others.",
+      stress: "You are navigating significant pressure right now. It's important to find small pockets of time to breathe and reset.",
+      burnout: "Your energy reserves are low from pushing too hard. Prioritizing rest is a productive choice for your long-term health.",
+      loneliness: "You may feel disconnected or misunderstood by those around you. Reaching out, even in small ways, can help bridge that distance."
+    };
+    const urlParams = new URLSearchParams(window.location.search);
+    const scores = {
+      insecurity: parseInt(urlParams.get('insecurity')) || 0,
+      stress: parseInt(urlParams.get('stress')) || 0,
+      burnout: parseInt(urlParams.get('burnout')) || 0,
+      loneliness: parseInt(urlParams.get('loneliness')) || 0
+    };
+    const total = parseInt(urlParams.get('total')) || 14;
+    let maxScore = Math.max(...Object.values(scores));
+    const dominantCategories = Object.keys(scores).filter(cat => scores[cat] === maxScore && maxScore > 0);
+    document.getElementById('dominant-result').innerText = dominantCategories.join(' & ');
+    document.getElementById('category-explanation').innerHTML = dominantCategories.map(cat => categoryExplanations[cat]).join('<br><br>');
+    const resultBarsDiv = document.getElementById('result-bars');
+    Object.keys(scores).forEach(cat => {
+      const percentage = Math.round((scores[cat] / total) * 100);
+      resultBarsDiv.innerHTML += `
+        <div class="result-item">
+          <div class="result-label"><span>${cat}</span><span>${percentage}%</span></div>
+          <div class="result-bar-bg"><div class="result-bar-fill" style="width: ${percentage}%"></div></div>
+        </div>`;
+    });
+  </script>
+</body>
+</html>

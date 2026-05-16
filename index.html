@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Let's Share</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body { width: 100%; min-height: 100vh; overflow-x: hidden; scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', 'Segoe UI', sans-serif;
+      color: #fff;
+      background: #000;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 18%, rgba(130,170,210,0.18), transparent 28%),
+        radial-gradient(circle at 82% 72%, rgba(80,115,160,0.14), transparent 32%),
+        rgba(5, 10, 18, 0.18);
+      mix-blend-mode: screen;
+    }
+
+    .rain-scene {
+      position: fixed;
+      top: 65px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 90;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .rain-scene::before,
+    .rain-scene::after,
+    .rain-layer {
+      content: "";
+      position: absolute;
+      inset: -120vh -8vw 0;
+      background-repeat: repeat;
+      transform: skewX(-12deg);
+      will-change: transform;
+    }
+
+    .rain-scene::before {
+           opacity: 0.16;
+      background-image: repeating-linear-gradient(
+              90deg,
+          rgba(215,235,255,0) 0 92px,
+        rgba(255,255,255,0.76) 93px 94px,
+        rgba(160,225,255,0.2) 95px 96px,
+        rgba(215,235,255,0) 99px 184px
+      );
+       background-size: 620px 360px;
+       -webkit-mask-image: repeating-linear-gradient(to bottom, #000 0 20px, transparent 20px 280px);
+      mask-image: repeating-linear-gradient(to bottom, #000 0 20px, transparent 20px 280px);
+      filter: drop-shadow(0 0 8px rgba(190,230,255,0.45));
+      animation: rainFall 1.75s linear infinite, starBlink 2.4s steps(3, end) infinite;
+    }
+
+    .rain-scene::after {
+      opacity: 0.08;
+      background-image: repeating-linear-gradient(
+       90deg,
+          rgba(190,220,255,0) 0 150px,
+        rgba(255,255,255,0.64) 151px 152px,
+        rgba(180,255,230,0.22) 153px 154px,
+        rgba(190,220,255,0) 157px 300px
+      );
+           background-size: 760px 460px;
+           -webkit-mask-image: repeating-linear-gradient(to bottom, #000 0 18px, transparent 18px 340px);
+      mask-image: repeating-linear-gradient(to bottom, #000 0 18px, transparent 18px 340px);
+      filter: drop-shadow(0 0 10px rgba(255,210,245,0.32));
+      animation: rainFall 4.6s linear infinite, starBlink 3.2s steps(4, end) infinite reverse;
+    }
+
+    .rain-layer {
+           opacity: 0.13;
+      background-image:
+             radial-gradient(circle, rgba(255,255,255,1) 0 1px, rgba(255,255,255,0.42) 2px, transparent 4px),
+        radial-gradient(circle, rgba(125,255,210,0.98) 0 1px, rgba(125,255,210,0.32) 2px, transparent 4px),
+        radial-gradient(circle, rgba(255,170,230,0.96) 0 1px, rgba(255,170,230,0.3) 2px, transparent 4px),
+        repeating-linear-gradient(
+          90deg,
+            rgba(255,255,255,0) 0 210px,
+          rgba(255,255,255,0.56) 211px 212px,
+          rgba(150,215,255,0.2) 213px 214px,
+          rgba(255,255,255,0) 218px 420px
+        );
+      background-size: 680px 480px, 780px 560px, 900px 640px, 960px 680px;
+      -webkit-mask-image: repeating-linear-gradient(to bottom, #000 0 20px, transparent 20px 420px);
+      mask-image: repeating-linear-gradient(to bottom, #000 0 20px, transparent 20px 420px);
+      filter: drop-shadow(0 0 9px rgba(220,240,255,0.5));
+      animation: rainFall 5.8s linear infinite, starBlink 1.9s steps(2, end) infinite;
+    }
+    .window-drops {
+      position: fixed;
+       top: 65px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 92;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .window-drop {
+      position: absolute;
+      top: -18vh;
+      left: var(--drop-left);
+      width: var(--drop-width);
+      height: var(--drop-height);
+      border-radius: 999px;
+      background:
+         linear-gradient(to bottom, rgba(255,255,255,0.96), var(--drop-color) 34%, rgba(160,200,255,0.08)),
+        radial-gradient(circle at 50% 8%, rgba(255,255,255,1), transparent 32%);
+      box-shadow:
+       0 0 12px var(--drop-color),
+        0 0 28px var(--drop-color),
+        0 0 42px rgba(255,255,255,0.2),
+        inset 0 0 10px rgba(255,255,255,0.42);
+      opacity: var(--drop-opacity);
+      filter: blur(0.1px);
+     transform: translate3d(0, 0, 0);
+      animation: windowDropFall var(--drop-speed) linear infinite, dropTwinkle var(--blink-speed) steps(2, end) infinite;
+      animation-delay: var(--drop-delay);
+    }
+
+    .window-drop::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 78%;
+      width: 1px;
+      height: var(--drop-trail);
+      transform: translateX(-50%);
+      border-radius: 999px;
+         background: linear-gradient(to bottom, var(--drop-color), rgba(205,230,255,0));
+    }
+
+    .star-sparkle {
+      position: absolute;
+      left: var(--spark-left);
+      top: var(--spark-top);
+      width: var(--spark-size);
+      height: var(--spark-size);
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.65) rotate(var(--spark-rotate));
+      animation: sparkleBlink var(--spark-speed) ease-in-out infinite;
+      animation-delay: var(--spark-delay);
+    }
+
+    .star-sparkle::before,
+    .star-sparkle::after {
+      content: "";
+      position: absolute;
+      inset: 48% 0 auto;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--spark-color), #fff, var(--spark-color), transparent);
+      box-shadow: 0 0 16px var(--spark-color), 0 0 30px rgba(255,255,255,0.34);
+    }
+
+    .star-sparkle::after {
+      transform: rotate(90deg);
+    }
+
+    .star-sparkle i {
+      position: absolute;
+      inset: 48% 0 auto;
+      display: block;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(255,255,255,0.95), transparent);
+      transform: rotate(45deg);
+    }
+
+    .star-sparkle i::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: inherit;
+      transform: rotate(90deg);
+    }
+
+    .rain-mist {
+      position: fixed;
+      inset: auto 0 0;
+      z-index: 89;
+      height: 34vh;
+      pointer-events: none;
+      background:
+        linear-gradient(to top, rgba(165,190,220,0.2), rgba(165,190,220,0)),
+        radial-gradient(ellipse at 35% 100%, rgba(205,225,245,0.2), transparent 58%),
+        radial-gradient(ellipse at 78% 100%, rgba(125,160,200,0.16), transparent 62%);
+      mix-blend-mode: screen;
+      animation: mistDrift 7s ease-in-out infinite alternate;
+    }
+
+    .rain-control-panel {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 130;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 999px;
+      background: rgba(5, 10, 20, 0.75);
+      color: #fff;
+      padding: 10px 14px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+      backdrop-filter: blur(12px);
+      transition: all 0.3s ease;
+    }
+    .rain-control-panel:hover { border-color: rgba(255,255,255,0.5); }
+    
+    .rain-sound-toggle {
+      background: none;
+      border: none;
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      padding: 0;
+      transition: transform 0.2s, opacity 0.2s;
+      opacity: 0.5;
+    }
+    .rain-sound-toggle[aria-pressed="true"] { opacity: 1; }
+    .rain-sound-toggle:hover { transform: scale(1.1); }
+
+    .rain-volume {
+      width: 0;
+      opacity: 0;
+      transition: width 0.3s ease, opacity 0.3s ease, margin 0.3s;
+      -webkit-appearance: none;
+      background: rgba(255,255,255,0.15);
+      height: 4px;
+      border-radius: 2px;
+      outline: none;
+      cursor: pointer;
+    }
+    .rain-control-panel:hover .rain-volume {
+      width: 80px;
+      opacity: 1;
+      margin-left: 4px;
+    }
+    .rain-volume::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 12px;
+      height: 12px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+
+    @keyframes rainFall {
+         from { transform: translate3d(0, -16vh, 0); }
+      to { transform: translate3d(0, 116vh, 0); }
+    }
+
+    @keyframes starBlink {
+        0%, 100% { filter: brightness(0.9) drop-shadow(0 0 4px rgba(220,240,255,0.25)); opacity: 0.16; }
+      45% { filter: brightness(2.2) drop-shadow(0 0 14px rgba(220,240,255,0.72)); opacity: 0.32; }
+      65% { filter: brightness(1.2) drop-shadow(0 0 8px rgba(220,240,255,0.42)); opacity: 0.22; }
+    }
+
+    @keyframes windowDropFall {
+      0% {
+               transform: translate3d(0, -18vh, 0) scaleY(0.86);
+        opacity: 0;
+      }
+      8% {
+        opacity: var(--drop-opacity);
+      }
+      78% {
+        opacity: var(--drop-opacity);
+      }
+      100% {
+               transform: translate3d(var(--drop-drift), 124vh, 0) rotate(-10deg) scaleY(1.08);
+        opacity: 0;
+      }
+    }
+
+    @keyframes dropTwinkle {
+    0%, 100% { filter: brightness(0.95) blur(0.1px); }
+      50% { filter: brightness(2.4) blur(0); }
+    }
+
+    @keyframes sparkleBlink {
+      0%, 100% {
+        opacity: 0;
+                transform: translate(-50%, -50%) scale(0.45) rotate(var(--spark-rotate));
+      }
+      38% {
+        opacity: var(--spark-opacity);
+        transform: translate(-50%, -50%) scale(1.05) rotate(var(--spark-rotate));
+      }
+      58% {
+        opacity: 0.22;
+        transform: translate(-50%, -50%) scale(0.78) rotate(var(--spark-rotate));
+      }
+    }
+
+    @keyframes mistDrift {
+      from { opacity: 0.54; transform: translateX(-1.5vw); }
+      to { opacity: 0.78; transform: translateX(1.5vw); }
+    }
+
+    /* NAV */
+    .top-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: #000;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.10);
+      height: 65px;
+      display: flex;
+      align-items: center;
+      padding: 0 3vw;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .top-nav.nav-hidden {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .nav-col {
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+    .nav-col.left   { justify-content: flex-start; gap: 10px; padding-left: 20px; }
+    .nav-col.center { justify-content: center; }
+    .nav-col.right  { justify-content: flex-end; gap: 10px; padding-right: 20px; }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 700;
+      font-size: clamp(0.85rem, 1.1vw, 1.05rem);
+      letter-spacing: 0.01em;
+      transition: opacity 0.2s;
+      white-space: nowrap;
+    }
+    .nav-link:hover { opacity: 0.6; }
+
+    /* HERO */
+    #hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 600px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 0;
+    }
+
+    .dot {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.55);
+      pointer-events: none;
+    }
+
+    /* HERO CONTENT */
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(14px, 2.4vh, 30px);
+      padding: 85px 5vw 40px;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+    }
+
+    .site-title {
+      width: clamp(465px, 50vw, 595px);
+      height: auto;
+      display: block;
+      mix-blend-mode: screen;
+      opacity: 0;
+      animation: fadeUp 1.4s ease forwards 0.3s;
+      margin-bottom: -78px;
+    }
+
+    .middle-book {
+      width: clamp(260px, 32vw, 460px);
+      height: auto;
+      display: block;
+      opacity: 0;
+      animation: fadeUp 1.2s ease forwards 0.8s, bookShake 4s ease-in-out infinite 2s;
+      transform-origin: center bottom;
+      will-change: transform;
+    }
+
+    @keyframes bookShake {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-2px) rotate(-0.7deg); }
+      50% { transform: translateY(0) rotate(0.5deg); }
+      75% { transform: translateY(-1px) rotate(-0.4deg); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .subtitle {
+      font-size: clamp(0.88rem, 1.3vw, 1.1rem);
+      font-weight: 300;
+      color: rgba(255,255,255,0.90);
+      line-height: 1.8;
+      max-width: 620px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+      opacity: 0;
+      animation: fadeUp 1.2s ease forwards 1.1s;
+    }
+
+    .start-btn {
+      display: block;
+      width: clamp(250px, 15vw, 350px);
+      cursor: pointer;
+      opacity: 0;
+      animation: fadeUp 1.2s ease forwards 1.6s;
+      transition: transform 0.18s ease, filter 0.18s ease;
+      text-decoration: none;
+      margin-top: 199px;
+    }
+    .start-btn img { width: 100%; height: auto; display: block; }
+    .start-btn:hover  { transform: translateY(-3px) scale(1.02); filter: brightness(1.1); }
+    .start-btn:active { transform: translateY(1px)  scale(0.98); filter: brightness(0.95); }
+
+    /* BLANK SECTIONS */
+       #middle-part .site-title {
+      animation: none;
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    #middle-part.middle-visible .site-title {
+      animation: fadeUp 1.4s ease forwards 0.3s;
+    }
+        #middle-part #hero .hero-inner {
+      position: absolute;
+      inset: 0;
+      display: block;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      text-align: left;
+    }
+    #middle-part #hero .site-title {
+      position: absolute;
+      top: 22vh;
+      left: calc(40vw + 70px);
+      width: clamp(460px, calc(44vw - 60px), 790px);
+      margin: 0;
+    }
+    #middle-part #hero .middle-book {
+      position: absolute;
+      top: 13vh;
+      left: calc(5vw - 20px);
+      width: clamp(390px, calc(44.5vw - 40px), 815px);
+    }
+        #end-part {
+      min-height: 100vh;
+      background: #050810 url("homepage/middle part/bg3.jpg") center / cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 90px 5vw 60px;
+    }
+
+    /* SCROLL REVEAL ANIMATION */
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    #end-part.reveal-active .scroll-reveal {
+      animation: fadeUp 1.4s ease forwards 0.6s;
+    }
+    #extra-part.reveal-active .scroll-reveal {
+      animation: fadeUp 1.4s ease forwards 0.9s;
+    }
+
+    .wellness-guide-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 230px;
+      min-height: 58px;
+      padding: 14px 28px;
+      overflow: hidden;
+      border: 2px solid #007A82;
+      border-radius: 999px;
+      background: #007A82;
+      color: #fff;
+      font: inherit;
+      font-size: clamp(1rem, 1.4vw, 1.25rem);
+      font-weight: 400;
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      text-shadow: none;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+    .wellness-guide-btn:hover {
+      transform: translateY(-2px);
+     background: #007A82;
+      border-color: #007A82;
+       box-shadow: 0 16px 24px rgba(0,0,0,0.72), 0 30px 62px rgba(0,0,0,0.62), 0 0 0 1px rgba(255,255,255,0.34), 0 0 44px rgba(110,215,255,0.5);
+    }
+    .wellness-guide-btn:active, .story-btn:active {
+      transform: translateY(1px);
+    }
+
+    .story-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 230px;
+      min-height: 58px;
+      padding: 14px 28px;
+      overflow: hidden;
+      border: 2px solid #EDC6D0;
+      border-radius: 999px;
+      background: #EDC6D0;
+      color: #041F4A;
+      font: inherit;
+      font-size: clamp(1rem, 1.4vw, 1.25rem);
+      font-weight: 400;
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+    .story-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 24px rgba(0,0,0,0.72), 0 30px 62px rgba(0,0,0,0.62), 0 0 0 1px rgba(255,255,255,0.34), 0 0 44px rgba(237,198,208,0.5);
+    }
+
+    #extra-part { 
+      min-height: 100vh; 
+      background: #050810 url("homepage/bg5.png") center / cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+£       .top-nav { height: 47px; }
+         .rain-scene,
+        .window-drops { top: 47px; }
+      .hero-inner { padding-top: 47px; }
+    }
+    @media (max-width: 650px) {
+      .top-nav { flex-wrap: wrap; height: auto; padding: 10px 4vw; gap: 6px; }
+            .rain-scene,
+            .window-drops { top: 92px; }
+      .nav-col { flex: none; }
+      .nav-col.center { order: 3; width: 100%; padding: 4px 0; }
+      .nav-col.right  { order: 2; }
+      .s3,.s4,.s6,.s7 { display: none; }
+      .subtitle br { display: none; }
+    }
+  </style>
+<body>
+
+<div class="rain-scene" aria-hidden="true">
+  <div class="rain-layer"></div>
+</div>
+<div class="window-drops" aria-hidden="true"></div>
+<div class="rain-mist" aria-hidden="true"></div>
+<div class="rain-control-panel">
+  <button class="rain-sound-toggle" type="button" aria-pressed="false" title="Toggle rain sound">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+      <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+    </svg>
+  </button>
+  <input type="range" class="rain-volume" min="0" max="1" step="0.01" value="0.48" title="Change volume">
+</div>
+
+
+<!-- NAV -->
+<nav class="top-nav">
+  <div class="nav-col left">
+    <a href="#middle-part" class="nav-link">
+      About us
+    </a>
+  </div>
+
+  <div class="nav-col center">
+    <a href="#end-part" class="nav-link">Mental issues and Recommendation</a>
+  </div>
+
+  <div class="nav-col right">
+    <a href="#extra-part" class="nav-link">
+      Mailbox
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+
+  <img class="hero-bg" src="homepage/bg.png" alt="">
+
+  <div class="star-layer">
+    <div class="dot" style="width:7px;height:7px;left:69%;top:27%"></div>
+    <div class="dot" style="width:5px;height:5px;left:71%;top:22%"></div>
+    <div class="dot" style="width:4px;height:4px;left:73%;top:25%"></div>
+    <div class="dot" style="width:6px;height:6px;left:32%;top:73%"></div>
+    <div class="dot" style="width:4px;height:4px;left:35%;top:77%"></div>
+    <div class="dot" style="width:5px;height:5px;right:21%;top:74%"></div>
+    <div class="dot" style="width:4px;height:4px;right:18%;top:77%;border-radius:2px"></div>
+  </div>
+
+  <div class="hero-inner">
+    <img class="site-title" src="homepage/Illustration.png" alt="Let's Share">
+
+   
+   
+    <a class="start-btn" href="quiz.html">
+      <img src="homepage/button.png" alt="Start quiz">
+    </a>
+  </div>
+
+</section>
+
+<!-- MIDDLE PART -->
+<section id="middle-part">
+    <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About us</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body { width: 100%; min-height: 100vh; overflow-x: hidden; }
+
+    body {
+      font-family: 'Nunito', 'Segoe UI', sans-serif;
+      color: #fff;
+      background: #000;
+    }
+
+    /* NAV */
+    .top-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: #000;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.10);
+      height: 65px;
+      display: flex;
+      align-items: center;
+      padding: 0 3vw;
+    }
+
+    .nav-col {
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+    .nav-col.left   { justify-content: flex-start; gap: 10px; padding-left: 20px; }
+    .nav-col.center { justify-content: center; }
+     .nav-col.right  { justify-content: flex-end; gap: 10px; padding-right: 20px; }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 700;
+      font-size: clamp(0.85rem, 1.1vw, 1.05rem);
+      letter-spacing: 0.01em;
+      transition: opacity 0.2s;
+      white-space: nowrap;
+    }
+    .nav-link:hover { opacity: 0.6; }
+
+    /* HERO */
+    #hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 600px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 0;
+    }
+
+    .dot {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.55);
+      pointer-events: none;
+    }
+
+    /* HERO CONTENT */
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(14px, 2.4vh, 30px);
+      padding: 85px 5vw 40px;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+    }
+
+    .site-title {
+      width: clamp(465px, 50vw, 595px);
+      height: auto;
+      display: block;
+      mix-blend-mode: screen;
+      opacity: 0;
+      animation: fadeUp 1.4s ease forwards 0.3s;
+      margin-bottom: -78px;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .subtitle {
+      font-size: clamp(0.88rem, 1.3vw, 1.1rem);
+      font-weight: 300;
+      color: rgba(255,255,255,0.90);
+      line-height: 1.8;
+      max-width: 620px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+      opacity: 0;
+      animation: fadeUp 1.2s ease forwards 1.1s;
+    }
+
+    .start-btn {
+      display: block;
+      width: clamp(250px, 15vw, 350px);
+      cursor: pointer;
+      opacity: 0;
+      animation: fadeUp 1.2s ease forwards 1.6s;
+      transition: transform 0.18s ease, filter 0.18s ease;
+      text-decoration: none;
+      margin-top: 199px;
+    }
+    .start-btn img { width: 100%; height: auto; display: block; }
+    .start-btn:hover  { transform: translateY(-3px) scale(1.02); filter: brightness(1.1); }
+    .start-btn:active { transform: translateY(1px)  scale(0.98); filter: brightness(0.95); }
+
+    /* BLANK SECTIONS */
+    #end-part    { min-height: 100vh; }
+    #extra-part  { min-height: 100vh; }
+    
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .top-nav { height: 47px; }
+      .hero-inner { padding-top: 47px; }
+    }
+    @media (max-width: 650px) {
+      .top-nav { flex-wrap: wrap; height: auto; padding: 10px 4vw; gap: 6px; }
+      .nav-col { flex: none; }
+      .nav-col.center { order: 3; width: 100%; padding: 4px 0; }
+      .nav-col.right  { order: 2; }
+      .s3,.s4,.s6,.s7 { display: none; }
+      .subtitle br { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+
+<!-- HERO -->
+<section id="hero">
+
+  <img class="hero-bg" src="homepage\middle part\bg2.jpg" alt="">
+
+  <div class="star-layer">
+    <div class="dot" style="width:7px;height:7px;left:69%;top:27%"></div>
+    <div class="dot" style="width:5px;height:5px;left:71%;top:22%"></div>
+    <div class="dot" style="width:4px;height:4px;left:73%;top:25%"></div>
+    <div class="dot" style="width:6px;height:6px;left:32%;top:73%"></div>
+    <div class="dot" style="width:4px;height:4px;left:35%;top:77%"></div>
+    <div class="dot" style="width:5px;height:5px;right:21%;top:74%"></div>
+    <div class="dot" style="width:4px;height:4px;right:18%;top:77%;border-radius:2px"></div>
+  </div>
+
+   <div class="hero-inner">
+      <img class="site-title" src="homepage\middle part\abtus.png" alt="About us" style="position: relative; top: 60px; width: clamp(460px, 50vw, 590px);">
+    <img class="middle-book" src="homepage/middle part/abook.png" alt="">
+  </div>
+
+</section>
+
+<!-- END PART -->
+<section id="end-part">
+  <img class="scroll-reveal" src="homepage/middle part/knowandcope.png" alt="Know and Cope" style="width: 605px; max-width: 100%; height: auto; position: relative; top: -80px; left: -200px;">
+  <button class="wellness-guide-btn" type="button" style="position: relative; top: 70px; left: -270px;">Wellness Guide</button>
+</section>
+
+<!-- EXTRA PART -->
+<section id="extra-part">
+  <img class="scroll-reveal" src="homepage/shareus.png" alt="Share Us" style="width: 981px; max-width: 100%; height: auto; position: relative; top: -60px;">
+  <button class="story-btn" type="button" style="position: relative; top: 50px; left: 20px;">Write your story</button>
+</section>
+
+<script>
+
+  // Setup observer for scrolling animations
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('reveal-active');
+        // Maintain legacy class for middle-part specific title animation
+        if (entry.target.id === 'middle-part') {
+          entry.target.classList.add('middle-visible');
+        }
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.25 });
+
+  document.querySelectorAll('#middle-part, #end-part, #extra-part').forEach(section => {
+    revealObserver.observe(section);
+  });
+
+    const windowDrops = document.querySelector('.window-drops');
+
+  if (windowDrops) {
+        const starColors = [
+      'rgba(255,255,255,0.92)',
+      'rgba(130,255,220,0.9)',
+      'rgba(255,170,230,0.84)',
+      'rgba(255,220,120,0.86)',
+      'rgba(140,195,255,0.9)'
+    ];
+   const dropCount = 8;
+    const sparkleCount = 6;
+
+    for (let i = 0; i < dropCount; i += 1) {
+      const drop = document.createElement('span');
+            const width = 1.4 + Math.random() * 2.4;
+      const height = 44 + Math.random() * 92;
+      const speed = 7.2 + Math.random() * 7.4;
+      const trail = height * (0.7 + Math.random() * 1.4);
+      const color = starColors[Math.floor(Math.random() * starColors.length)];
+
+      drop.className = 'window-drop';
+      drop.style.setProperty('--drop-left', `${Math.random() * 100}%`);
+      drop.style.setProperty('--drop-width', `${width}px`);
+      drop.style.setProperty('--drop-height', `${height}px`);
+      drop.style.setProperty('--drop-speed', `${speed}s`);
+      drop.style.setProperty('--drop-delay', `${Math.random() * -speed}s`);
+      drop.style.setProperty('--drop-opacity', `${0.22 + Math.random() * 0.46}`);
+      drop.style.setProperty('--drop-trail', `${trail}px`);
+      drop.style.setProperty('--drop-drift', '0px');
+      drop.style.setProperty('--drop-color', color);
+      drop.style.setProperty('--blink-speed', `${0.8 + Math.random() * 1.8}s`);
+      windowDrops.appendChild(drop);
+    }
+    
+    for (let i = 0; i < sparkleCount; i += 1) {
+      const sparkle = document.createElement('span');
+      const ray = document.createElement('i');
+      const size = 12 + Math.random() * 34;
+      const speed = 1.7 + Math.random() * 4.2;
+      const color = starColors[Math.floor(Math.random() * starColors.length)];
+
+      sparkle.className = 'star-sparkle';
+      sparkle.style.setProperty('--spark-left', `${Math.random() * 100}%`);
+      sparkle.style.setProperty('--spark-top', `${Math.random() * 100}%`);
+      sparkle.style.setProperty('--spark-size', `${size}px`);
+      sparkle.style.setProperty('--spark-color', color);
+      sparkle.style.setProperty('--spark-opacity', `${0.38 + Math.random() * 0.5}`);
+      sparkle.style.setProperty('--spark-speed', `${speed}s`);
+      sparkle.style.setProperty('--spark-delay', `${Math.random() * -speed}s`);
+      sparkle.style.setProperty('--spark-rotate', `${Math.random() * 90}deg`);
+      sparkle.appendChild(ray);
+      windowDrops.appendChild(sparkle);
+    }
+  }
+
+const rainSoundButton = document.querySelector('.rain-sound-toggle');
+const rainVolumeSlider = document.querySelector('.rain-volume');
+let rainAudioContext;
+  let rainMasterGain;
+  let rainNodes = [];
+  let rainSoundOn = false;
+  let currentRainVolume = 0.48;
+
+  function createNoiseBuffer(audioContext, seconds = 2) {
+    const sampleRate = audioContext.sampleRate;
+    const buffer = audioContext.createBuffer(1, sampleRate * seconds, sampleRate);
+    const data = buffer.getChannelData(0);
+
+    for (let i = 0; i < data.length; i += 1) {
+      data[i] = Math.random() * 2 - 1;
+    }
+
+    return buffer;
+  }
+
+  function connectRainBand(audioContext, source, frequency, q, gainValue) {
+    const filter = audioContext.createBiquadFilter();
+    const gain = audioContext.createGain();
+
+    filter.type = 'bandpass';
+    filter.frequency.value = frequency;
+    filter.Q.value = q;
+    gain.gain.value = gainValue;
+
+    source.connect(filter);
+    filter.connect(gain);
+    gain.connect(rainMasterGain);
+
+    rainNodes.push(filter, gain);
+  }
+
+  function startRainSound() {
+    if (!rainAudioContext) {
+      rainAudioContext = new (window.AudioContext || window.webkitAudioContext)();
+      rainMasterGain = rainAudioContext.createGain();
+      rainMasterGain.gain.value = 0;
+      rainMasterGain.connect(rainAudioContext.destination);
+
+      const source = rainAudioContext.createBufferSource();
+      source.buffer = createNoiseBuffer(rainAudioContext, 3);
+      source.loop = true;
+
+      connectRainBand(rainAudioContext, source, 650, 0.8, 0.12);
+      connectRainBand(rainAudioContext, source, 1800, 0.9, 0.08);
+      connectRainBand(rainAudioContext, source, 4200, 0.55, 0.035);
+
+      
+      source.start();
+      rainNodes.push(source);
+    }
+
+    rainAudioContext.resume();
+    rainMasterGain.gain.cancelScheduledValues(rainAudioContext.currentTime);
+    rainMasterGain.gain.linearRampToValueAtTime(currentRainVolume, rainAudioContext.currentTime + 1.1);
+    rainSoundOn = true;
+    rainSoundButton.setAttribute('aria-pressed', 'true');
+  }
+
+  function stopRainSound() {
+    if (!rainAudioContext || !rainMasterGain) return;
+
+    rainMasterGain.gain.cancelScheduledValues(rainAudioContext.currentTime);
+    rainMasterGain.gain.linearRampToValueAtTime(0, rainAudioContext.currentTime + 0.45);
+    rainSoundOn = false;
+    rainSoundButton.setAttribute('aria-pressed', 'false');
+  }
+
+  if (rainSoundButton) {
+    rainSoundButton.addEventListener('click', () => {
+      if (rainSoundOn) {
+        stopRainSound();
+      } else {
+        startRainSound();
+      }
+    });
+  }
+
+  // Start rain sound automatically on the first user interaction
+  const initAutoRain = () => {
+    if (!rainSoundOn) startRainSound();
+    ['click', 'keydown', 'touchstart', 'mousedown'].forEach(type => 
+      window.removeEventListener(type, initAutoRain)
+    );
+  };
+  ['click', 'keydown', 'touchstart', 'mousedown'].forEach(type => window.addEventListener(type, initAutoRain));
+
+  if (rainVolumeSlider) {
+    rainVolumeSlider.addEventListener('input', (e) => {
+      currentRainVolume = parseFloat(e.target.value);
+      if (rainSoundOn && rainMasterGain) {
+        rainMasterGain.gain.setTargetAtTime(currentRainVolume, rainAudioContext.currentTime, 0.05);
+      }
+    });
+  }
+
+  const topNav = document.querySelector('.top-nav');
+  window.addEventListener('scroll', () => {
+    // Hide nav when scrolling down away from the top hero section
+    if (window.scrollY > 80) {
+      topNav.classList.add('nav-hidden');
+    } else {
+      topNav.classList.remove('nav-hidden');
+    }
+  });
+</script>
+
+</body>
+</html>

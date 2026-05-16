@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>It's time to understand yourself better</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body { width: 100%; height: 100vh; overflow: hidden; scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', 'Segoe UI', sans-serif;
+      color: #fff;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+    }
+
+    /* QUIZ PART */
+    #quiz-part {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 0; 
+      background: radial-gradient(circle at center, #0a1422 0%, #000 100%);
+    }
+    .quiz-container {
+      background: rgba(20, 30, 45, 0.7);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 24px;
+      padding: 45px 50px 30px; 
+      width: 700px; /* Fixed width */
+      height: 680px; /* Balanced height to ensure everything fits on one screen */
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+      text-align: center;
+      position: relative;
+    }
+
+    .quiz-intro, .quiz-area {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .quiz-intro {
+      justify-content: center;
+      align-items: center;
+    }
+
+    .quiz-intro h2 {
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .quiz-intro p {
+      font-size: 1.2rem;
+      color: #B0B0B0;
+      margin-bottom: 20px;
+    }
+
+    .quiz-area {
+      text-align: left;
+      justify-content: flex-start; /* Stack naturally */
+    }
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .quiz-progress-bar {
+      flex-grow: 1;
+      height: 8px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 4px;
+      margin-right: 15px;
+      overflow: hidden;
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #007A82;
+      border-radius: 4px;
+      transition: width 0.3s ease-out;
+    }
+    .question-counter {
+      font-size: 0.9rem;
+      color: #B0B0B0;
+    }
+    #question-text {
+      height: 120px; /* Fixed area height */
+      display: flex;
+      align-items: flex-start; /* Stay top-aligned */
+      justify-content: flex-start;
+      text-align: left;
+      overflow-y: auto; /* Handle overflow if text is extremely long */
+      font-size: 1.6rem;
+      margin-bottom: 25px;
+      color: #E0E0E0;
+      line-height: 1.4;
+    }
+    .answer-options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+    .answer-option-wrapper { /* New wrapper for label and button */
+      display: flex;
+      align-items: center; /* Align label and button vertically */
+      gap: 10px; /* Space between label and button */
+      width: 100%;
+    }
+    .option-label {
+      width: 30px; /* Fixed width for the label (e.g., "A.") */
+      flex-shrink: 0; /* Prevent label from shrinking */
+      text-align: left;
+      font-weight: 700;
+      color: #007A82;
+      font-size: 1.1rem;
+    }
+    .answer-btn {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #E0E0E0;
+      padding: 15px 20px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      text-align: left;
+      height: 64px; /* Fixed height for consistency */
+      display: flex;
+      flex-grow: 1;
+      align-items: center;
+      transition: all 0.2s ease;
+      white-space: normal;
+      backdrop-filter: blur(8px); /* Soft glassmorphism effect */
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2); /* Subtle initial shadow for card feel */
+    }
+    .answer-btn:hover { background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.4); transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.3), 0 0 15px rgba(255,255,255,0.1); }
+    .answer-btn.selected { background: #007A82; border-color: #007A82; color: #fff; transform: translateY(-1px); box-shadow: 0 4px 15px rgba(0,122,130,0.5); }
+
+    .quiz-navigation {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 10px;
+    }
+    .nav-btn {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 10px 25px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background 0.2s ease;
+    }
+    .nav-btn:hover:not(:disabled) { background: rgba(255,255,255,0.2); }
+    .nav-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .quiz-area {
+      transition: opacity 0.4s ease;
+    }
+    .fade-out { opacity: 0; }
+    .start-btn {
+      display: inline-block;
+      width: clamp(250px, 15vw, 350px);
+      cursor: pointer;
+      transition: transform 0.18s ease, filter 0.18s ease;
+      text-decoration: none;
+      margin-top: 20px;
+      background: #007A82;
+      color: #fff;
+      padding: 15px 30px;
+      border-radius: 999px;
+      font-weight: 700;
+      border: none;
+    }
+    .start-btn:hover  { transform: translateY(-3px) scale(1.02); filter: brightness(1.1); }
+    .start-btn:active { transform: translateY(1px)  scale(0.98); filter: brightness(0.95); }
+  </style>
+</head>
+<body>
+
+<section id="quiz-part">
+  <div class="quiz-container">
+    <div class="quiz-intro">
+      <h2>Communication Style Quiz</h2>
+      <p>Discover your communication companion!</p>
+      <button id="start-quiz-btn" class="start-btn" type="button">Start Quiz</button>
+    </div>
+
+    <div class="quiz-area" style="display: none;">
+      <div class="quiz-header">
+        <div id="quiz-progress" class="quiz-progress-bar">
+          <div class="quiz-progress-fill"></div>
+        </div>
+        <div id="question-counter" class="question-counter">Question 1 of 5</div>
+      </div>
+      <h3 id="question-text"></h3>
+      <div id="answer-options" class="answer-options">
+        <!-- Answer buttons will be injected here -->
+      </div>
+      <div class="quiz-navigation">
+        <button id="back-btn" class="nav-btn" type="button" style="display: none;">Back</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const quizQuestions = [
+    { question: "When joining a group activity with new friends, you usually:", options: ["Watch others first before sharing your own opinion", "Focus on doing your part well", "Feel a bit distant, hard to blend in right away", "Not really sure what to do without instructions"] },
+    { question: "When thinking about the future, you usually:", options: ["Aren’t sure what you want", "Worry whether you’ll achieve your goals", "Feel like you might not be as good as your peers", "Feel like your path is different from everyone else’s"] },
+    { question: "When facing a new challenge, your first reaction is:", options: ["Doubt your own ability", "Make a plan and push yourself to follow it", "Feel unmotivated to start", "Want to handle the problem on your own"] },
+    { question: "On normal school days, you usually:", options: ["Find it hard to talk to people around you", "Feel like there’s still too much work you haven’t done well", "Only do what teachers ask", "Observe how others study and compare yourself to them"] },
+    { question: "When receiving feedback, you tend to:", options: ["Think you’re not good enough", "Overthink what you need to improve right away", "Not really know what to change", "Feel the feedback is too subjective, based only on the surface and not truly understanding you"] },
+    { question: "In your free time, you usually:", options: ["Rest but still feel tired", "Look for something to do so you don’t fall behind", "Hesitate to join activities with others", "Don’t really rest, just keep pushing yourself to study as much as possible"] },
+    { question: "When you see others succeed, you usually:", options: ["Feel like you need to try harder", "Doubt your own direction", "Think it’s hard for you to achieve the same", "Don’t really feel happy for them"] },
+    { question: "At the end of the day, you usually feel:", options: ["Tired but still thinking about unfinished work", "Not sure what you actually got done today", "Replay every embarrassing mistake in your head", "A bit empty even though nothing specific happened"] },
+    { question: "When you see someone with impressive achievements, you usually:", options: ["Feel like you’re not as good", "Compare your current achievements to theirs", "Wonder if you could ever achieve something like that", "Feel like their success is just luck"] },
+    { question: "When working long-term, you:", options: ["Easily feel like you’re not doing well enough", "Worry about unfinished tasks", "Feel tired and want to take a break the next day", "Limit conversations with others"] },
+    { question: "When making an important decision, you:", options: ["Fear your choice won’t be good enough", "Want to find the best possible option", "Aren’t sure what really matters to you", "Prefer choosing something you can handle on your own"] },
+    { question: "When reflecting on yourself, you usually:", options: ["See many shortcomings", "Worry you won’t succeed like others", "Aren’t sure where you’re heading", "Feel your goals are completely different from those around you"] },
+    { question: "When starting a new day, you usually:", options: ["Worry you won’t do well", "Feel confused about what to do first", "Don’t want to go to class, just want to stay home", "Feel like you have no one to share these feelings with"] },
+    { question: "When you’re in a new environment, you:", options: ["Compare yourself to others", "Try to catch up with everything around you", "Aren’t sure how to fit in", "Feel a bit out of place"] }
+  ];
+
+  const scoreMap = [
+    ["insecurity", "stress", "loneliness", "burnout"], // Q1
+    ["burnout", "stress", "insecurity", "loneliness"], // Q2
+    ["insecurity", "stress", "burnout", "loneliness"], // Q3
+    ["loneliness", "stress", "burnout", "insecurity"], // Q4
+    ["insecurity", "stress", "burnout", "loneliness"], // Q5
+    ["burnout", "stress", "loneliness", "insecurity"], // Q6
+    ["stress", "burnout", "insecurity", "loneliness"], // Q7
+    ["stress", "burnout", "insecurity", "loneliness"], // Q8
+    ["insecurity", "stress", "burnout", "loneliness"], // Q9
+    ["stress", "burnout", "loneliness", "insecurity"], // Q10
+    ["burnout", "loneliness", "insecurity", "stress"], // Q11
+    ["loneliness", "insecurity", "stress", "burnout"], // Q12
+    ["stress", "insecurity", "loneliness", "burnout"], // Q13
+    ["insecurity", "stress", "burnout", "loneliness"]  // Q14
+  ];
+
+  let currentQuestionIndex = 0;
+  let userAnswers = [];
+
+  const quizIntro = document.querySelector('.quiz-intro');
+  const quizArea = document.querySelector('.quiz-area');
+  const quizResultsDiv = document.querySelector('.quiz-results');
+  const startQuizBtn = document.getElementById('start-quiz-btn');
+  const restartQuizBtn = document.getElementById('restart-quiz-btn');
+  const questionCounter = document.getElementById('question-counter');
+  const quizProgressFill = document.querySelector('.quiz-progress-fill');
+  const questionText = document.getElementById('question-text');
+  const answerOptionsDiv = document.getElementById('answer-options');
+  const backBtn = document.getElementById('back-btn');
+
+  function startQuiz() {
+      quizIntro.style.display = 'none';
+      quizArea.style.display = 'block';
+      currentQuestionIndex = 0;
+      userAnswers = Array(quizQuestions.length).fill(null); // Initialize with null for no answer selected
+      displayQuestion();
+  }
+
+  function displayQuestion() {
+      quizArea.classList.remove('fade-out');
+      const question = quizQuestions[currentQuestionIndex];
+      questionCounter.textContent = `${currentQuestionIndex + 1} / ${quizQuestions.length}`;
+      questionText.textContent = question.question;
+      answerOptionsDiv.innerHTML = '';
+
+      const alphabet = ['A', 'B', 'C', 'D'];
+
+      question.options.forEach((option, index) => {
+          const wrapper = document.createElement('div');
+          wrapper.classList.add('answer-option-wrapper');
+
+          const label = document.createElement('span');
+          label.classList.add('option-label');
+          label.textContent = `${alphabet[index]}.`;
+
+          const button = document.createElement('button');
+          button.classList.add('answer-btn');
+          button.textContent = option;
+          button.addEventListener('click', () => selectAnswer(index));
+
+          if (userAnswers[currentQuestionIndex] === index) {
+              button.classList.add('selected');
+          }
+
+          wrapper.appendChild(label);
+          wrapper.appendChild(button);
+          answerOptionsDiv.appendChild(wrapper);
+      });
+
+      updateNavigationButtons();
+      updateProgressBar();
+  }
+
+  function selectAnswer(optionIndex) {
+      if (quizArea.classList.contains('fade-out')) return;
+
+      userAnswers[currentQuestionIndex] = optionIndex;
+      const buttons = answerOptionsDiv.querySelectorAll('.answer-btn');
+      buttons.forEach((btn, index) => btn.classList.toggle('selected', index === optionIndex));
+      
+      updateProgressBar();
+      // Auto-advance after short delay for visual feedback
+      setTimeout(handleNext, 300);
+  }
+
+  function updateNavigationButtons() {
+      backBtn.style.display = currentQuestionIndex > 0 ? 'block' : 'none';
+  }
+
+  function handleNext() {
+      quizArea.classList.add('fade-out');
+      setTimeout(() => {
+          nextQuestion();
+      }, 400);
+  }
+
+  function updateProgressBar() {
+      const progress = ((currentQuestionIndex + (userAnswers[currentQuestionIndex] !== null ? 1 : 0)) / quizQuestions.length) * 100;
+      quizProgressFill.style.width = `${progress}%`;
+  }
+
+  function nextQuestion() {
+      if (currentQuestionIndex < quizQuestions.length - 1) {
+          currentQuestionIndex++;
+          displayQuestion();
+      } else {
+          showResult();
+      }
+  }
+
+  function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+          currentQuestionIndex--;
+          displayQuestion();
+      }
+  }
+
+  function showResult() {
+      const scores = { insecurity: 0, stress: 0, burnout: 0, loneliness: 0 };
+      
+      userAnswers.forEach((answerIndex, qIndex) => {
+          const category = scoreMap[qIndex][answerIndex];
+          scores[category]++;
+      });
+      
+      const params = new URLSearchParams(scores);
+      params.set('total', quizQuestions.length);
+      window.location.href = `result.html?${params.toString()}`;
+  }
+
+  startQuizBtn.addEventListener('click', startQuiz);
+  backBtn.addEventListener('click', prevQuestion);
+</script>
+
+</body>
+</html>
