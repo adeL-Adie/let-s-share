@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Digital Mailbox | Let's Share</title>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&family=Indie+Flower&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./fonts/children-signature/stylesheet.css">
+  <link rel="stylesheet" href="./fonts/tommys-first-alphabet/stylesheet.css">
+  <link rel="stylesheet" href="./fonts/arsenale-white/stylesheet.css">
+  <link rel="stylesheet" href="./fonts/my-ugly-handwriting/stylesheet.css">
   <style>
     :root {
       --pastel-blue: #e3f2fd;
@@ -14,14 +18,25 @@
       --aero-blue: #81d4fa;
       --text-main: #2c3e50;
       --glass: rgba(255, 255, 255, 0.4);
+      
+      /* Theme Colors from results */
+      --bg-loneliness: linear-gradient(180deg, #0b1838 0%, #4d4177 85%, #7a0d46 100%);
+      --bg-stress: linear-gradient(180deg, #7a0d46 0%, #AA0235 15%, #030206 85%, #060609 100%);
+      --bg-burnout: linear-gradient(180deg, #060609 0%, #090b0c 15%, #2f3559 85%, #6a6f93 100%);
+      --bg-insecurity: linear-gradient(180deg, #6a6f93 0%, #cac9c7 15%, #9b8786 100%);
     }
+
+    .lonely-title { font-family: 'ChildrenSignature', cursive !important; font-weight: normal !important; font-size: 5rem !important; line-height: 1.2; }
+    .stressed-title { font-family: 'TommysFirstAlphabet', cursive !important; font-weight: normal !important; font-size: 5rem !important; line-height: 1.2; }
+    .burntout-title { font-family: 'ArsenaleWhite', cursive !important; font-weight: normal !important; font-size: 5rem !important; line-height: 1.2; }
+    .insecure-title { font-family: 'MyUglyHandwriting', cursive !important; font-weight: normal !important; font-size: 5rem !important; line-height: 1.2; }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Nunito', sans-serif;
       color: var(--text-main);
-      background: linear-gradient(135deg, #a5c9e1 0%, #f3e5f5 50%, #e1bee7 100%);
+      background: #fdfdfd;
       background-attachment: fixed;
       min-height: 100vh;
       overflow-x: hidden;
@@ -71,7 +86,7 @@
     /* CONTAINER */
     main {
       max-width: 1200px;
-      margin: 100px auto 60px;
+      margin: 70px auto 30px;
       padding: 0 20px;
     }
 
@@ -90,28 +105,10 @@
     /* PUBLIC LIBRARY / GARDEN GRID */
     .letter-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
       gap: 30px;
       padding: 20px 0;
     }
-
-    .search-box {
-      max-width: 500px;
-      margin: 0 auto 30px;
-      position: relative;
-    }
-
-    .search-box input {
-      width: 100%;
-      padding: 15px 25px;
-      border-radius: 30px;
-      border: 1px solid rgba(255,255,255,0.5);
-      background: var(--glass);
-      outline: none;
-      font-family: inherit;
-      transition: all 0.3s ease;
-    }
-    .search-box input:focus { background: white; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
 
     .share-btn-container { text-align: center; margin-bottom: 30px; }
     .share-btn {
@@ -130,31 +127,68 @@
 
     /* ENVELOPE CARD */
     .envelope {
-      background: #fffef2;
-      padding: 25px;
-      border-radius: 2px;
-      box-shadow: 5px 5px 0px rgba(0,0,0,0.05), 0 10px 20px rgba(0,0,0,0.05);
-      cursor: pointer;
-      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
       position: relative;
-      border: 1px solid #f0efdf;
-      aspect-ratio: 4/3;
+      background: #f0ede0; /* Back layer of envelope */
+      height: 300px;
+      margin-top: 60px; /* Space for the open flap */
+      border-radius: 4px;
+      cursor: pointer;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .envelope::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0; height: 50%;
-      background: linear-gradient(180deg, rgba(0,0,0,0.02) 0%, transparent 100%);
-      pointer-events: none;
+      align-items: flex-end;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      border: none;
+      aspect-ratio: auto; /* Overriding previous aspect ratio */
     }
 
     .envelope:hover {
-      transform: translateY(-8px) rotate(1deg);
-      box-shadow: 10px 15px 30px rgba(0,0,0,0.1);
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    }
+
+    /* ENVELOPE LAYERS */
+    .envelope-flap {
+      position: absolute;
+      top: -60px; left: 0;
+      width: 100%; height: 120px;
+      background: #f0ede0;
+      clip-path: polygon(0 100%, 50% 0, 100% 100%);
+      z-index: 1;
+      border-radius: 4px 4px 0 0;
+    }
+
+    .envelope-front {
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 140px;
+      width: 100%; height: 180px;
+      background: #f7f4e9;
+      z-index: 3;
+      clip-path: polygon(0 0, 50% 45%, 100% 0, 100% 100%, 0 100%);
+      border-radius: 0 0 4px 4px;
+      box-shadow: inset 0 2px 10px rgba(0,0,0,0.02);
+    }
+
+    .envelope-paper {
+      position: absolute;
+      bottom: 10px;
+      left: 5%;
+      width: 90%;
+      height: 300px;
+      background: #fffef2;
+      padding: 20px;
+      border-radius: 1px 3px 2px 4px; /* Organic handmade feel */
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+      z-index: 2;
+      transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #f0efdf;
+      overflow: hidden;
+    }
+
+    .envelope:hover .envelope-paper {
+      transform: translateY(-80px);
     }
 
     .envelope-tag {
@@ -167,33 +201,22 @@
     }
 
     .envelope-title {
-      font-size: 1.1rem;
-      font-weight: 700;
-      line-height: 1.3;
+      font-family: 'Indie Flower', cursive;
+      font-size: 1.25rem;
+      line-height: 1.2;
       margin-bottom: 10px;
+      color: #333;
       display: -webkit-box;
-      -webkit-line-clamp: 2;
+      -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
 
     .envelope-author {
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       opacity: 0.6;
       font-style: italic;
-    }
-
-    .stamp {
-      position: absolute;
-      top: 15px; right: 15px;
-      width: 40px; height: 50px;
-      border: 2px dashed #ddd;
-      background: var(--pastel-pink);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.5rem;
-      transform: rotate(5deg);
+      margin-top: auto;
     }
 
     /* TO SOMEONE - WRITE SECTION */
@@ -270,29 +293,76 @@
     .modal-body p { line-height: 1.8; white-space: pre-wrap; color: #444; margin-bottom: 30px; }
     
     /* WELLNESS SECTION */
-    .wellness-container { 
-      max-width: 900px; 
-      margin: 0 auto; 
-      display: grid; 
-      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); 
-      gap: 30px; 
+    #wellness { padding-top: 0; background: #0b1838; }
+    #wellness .section-header { padding-top: 80px; color: #c8ddf5; margin-bottom: 0; }
+    .wellness-section {
+      position: relative;
+      margin-bottom: 0;
+      padding: 120px 40px;
+      border-radius: 0;
+      text-align: center;
+      overflow: hidden;
+      box-shadow: none;
+      /* Seamless full-width landscape breakout */
+      width: 100vw;
+      left: 50%;
+      margin-left: -50vw;
     }
-    .wellness-card {
-      background: var(--glass);
-      backdrop-filter: blur(10px);
-      padding: 30px;
-      border-radius: 30px;
-      border: 1px solid rgba(255,255,255,0.5);
-      transition: transform 0.3s;
+
+    .wellness-section.theme-loneliness { background: var(--bg-loneliness); color: #c8ddf5; }
+    .wellness-section.theme-stress { background: var(--bg-stress); color: #fce4ec; }
+    .wellness-section.theme-burnout { background: var(--bg-burnout); color: #dcd5e5; }
+    .wellness-section.theme-insecurity { background: var(--bg-insecurity); color: #333; }
+
+    .wellness-title { font-size: 3.5rem; font-weight: 800; margin-bottom: 20px; }
+    .wellness-desc { font-size: 1.25rem; max-width: 800px; margin: 0 auto 50px; line-height: 1.7; opacity: 0.9; }
+
+    /* BOOKSHELF STYLES */
+    .bookshelf-container { width: 100%; margin-top: 40px; perspective: 1000px; }
+    .shelf-title { font-family: 'Nunito', sans-serif; font-size: 1.6rem; font-weight: 800; margin-bottom: 30px; }
+    .bookshelf { display: flex; justify-content: center; align-items: flex-end; gap: 8px; height: 380px; padding: 20px; }
+    
+    .book-card {
+      position: relative; width: 50px; height: 320px; background: rgba(255, 255, 255, 0.15); border-radius: 12px;
+      overflow: hidden; display: flex; transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer; border: 1px solid rgba(255, 255, 255, 0.3); box-shadow: 0 10px 20px rgba(0,0,0,0.1);
     }
-    .wellness-card:hover { transform: translateY(-5px); background: rgba(255,255,255,0.8); }
-    .wellness-card h3 { font-size: 1.6rem; margin-bottom: 10px; color: #007A82; }
-    .wellness-card p { line-height: 1.6; font-size: 0.95rem; opacity: 0.9; color: var(--text-main); }
+    .book-card:hover { width: 580px; transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+    .book-side { height: 100%; flex-shrink: 0; }
+    .book-front { width: 220px; background-size: cover; background-position: center; border-right: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; padding: 20px; text-align: center; }
+    .book-front h4 { color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.5); font-size: 1.2rem; margin: 0; font-weight: 800; line-height: 1.2; }
+    .book-spine { width: 50px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.1); }
+    .book-spine-text { writing-mode: vertical-rl; text-orientation: mixed; transform: rotate(180deg); font-weight: 700; font-size: 0.85rem; letter-spacing: 1px; white-space: nowrap; opacity: 0.9; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.3); }
+    .book-info { 
+      width: 310px; padding: 25px; text-align: left; background: rgba(255, 255, 255, 0.4); 
+      backdrop-filter: blur(10px); display: flex; flex-direction: column; justify-content: center;
+    }
+    .book-info .type { font-size: 0.7rem; text-transform: uppercase; font-weight: 800; letter-spacing: 2px; margin-bottom: 8px; opacity: 0.6; }
+    .book-info h3 { margin: 0 0 12px 0; font-size: 1.2rem; }
+    .book-info p { font-size: 0.85rem; line-height: 1.5; margin: 0; opacity: 0.9; }
+
+    /* DECORATIONS */
+    .wellness-decor { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+    .cloud { position: absolute; background: #fff; filter: blur(40px); opacity: 0.3; border-radius: 50%; animation: wellnessFloat 15s infinite ease-in-out; }
+    .bubble { position: absolute; border: 2px solid rgba(255,255,255,0.4); border-radius: 50%; background: rgba(255,255,255,0.1); animation: wellnessRise 8s infinite linear; }
+    .glow { position: absolute; width: 400px; height: 400px; border-radius: 50%; filter: blur(80px); opacity: 0.4; animation: wellnessPulse 10s infinite alternate; }
+    .sparkle { position: absolute; width: 4px; height: 4px; background: #fff; border-radius: 50%; box-shadow: 0 0 10px #fff; animation: wellnessBlink 3s infinite; }
+
+    @keyframes wellnessFloat { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(40px, 20px); } }
+    @keyframes wellnessRise { from { transform: translateY(100%) scale(0.5); opacity: 1; } to { transform: translateY(-100%) scale(1.2); opacity: 0; } }
+    @keyframes wellnessPulse { from { transform: scale(1); opacity: 0.2; } to { transform: scale(1.5); opacity: 0.5; } }
+    @keyframes wellnessBlink { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+
+    .wellness-section > *:not(.wellness-decor) { position: relative; z-index: 1; }
 
     @media (max-width: 600px) {
       .modal-content { padding: 30px; }
       .write-container { padding: 25px; }
-      .wellness-container { grid-template-columns: 1fr; }
+      .wellness-title { font-size: 2.2rem; }
+      .bookshelf { height: auto; flex-wrap: wrap; }
+      .book-card { width: 100%; height: 80px; }
+      .book-card:hover { height: 300px; width: 100%; flex-direction: column; }
+      .book-spine { display: none; }
     }
   </style>
 </head>
@@ -315,9 +385,6 @@
       </div>
       <div class="share-btn-container">
         <button class="share-btn" onclick="showSection('write')">share yours</button>
-      </div>
-      <div class="search-box">
-        <input type="text" id="searchInput" placeholder="Search by title or content..." oninput="filterLetters()">
       </div>
       <div id="publicGrid" class="letter-grid">
         <!-- Letters injected here -->
@@ -365,23 +432,37 @@
         <h1>Wellness Guidance</h1>
         <p>Understanding the echoes of your heart.</p>
       </div>
-      <div class="wellness-container">
-        <div class="wellness-card">
-          <h3>The Echoing Sky</h3>
-          <p><strong>Loneliness:</strong> You may feel disconnected or misunderstood by those around you. Like a vast, quiet sky, your feelings are deep and waiting for a friendly breeze to bridge the distance.</p>
-        </div>
-        <div class="wellness-card">
-          <h3>The Electric Pulse</h3>
-          <p><strong>Stress:</strong> You are navigating significant pressure right now. Your energy is buzzing like a digital city; it's vibrant, but it's okay to find a quiet corner to unplug for a while.</p>
-        </div>
-        <div class="wellness-card">
-          <h3>The Soft Twilight</h3>
-          <p><strong>Burnout:</strong> Your energy reserves are low from pushing too hard. You're in the gentle, hazy space between day and rest. Prioritizing yourself isn't a luxury—it's how you shine again.</p>
-        </div>
-        <div class="wellness-card">
-          <h3>The Shimmering Glass</h3>
-          <p><strong>Insecurity:</strong> You often find yourself doubting your worth. Like a delicate mirror, you reflect beauty you don't always see in yourself. Be gentle with your heart today.</p>
-        </div>
+      
+      <!-- LONELINESS SECTION -->
+      <div id="section-loneliness" class="wellness-section theme-loneliness">
+        <div class="wellness-decor" id="decor-loneliness"></div>
+        <h2 class="wellness-title lonely-title">Lonely</h2>
+        <p class="wellness-desc" id="desc-loneliness"></p>
+        <div class="bookshelf-container"><div class="shelf-title">A Library for Your Lonely Heart</div><div class="bookshelf" id="shelf-loneliness"></div></div>
+      </div>
+
+      <!-- STRESS SECTION -->
+      <div id="section-stress" class="wellness-section theme-stress">
+        <div class="wellness-decor" id="decor-stress"></div>
+        <h2 class="wellness-title stressed-title">Stressed</h2>
+        <p class="wellness-desc" id="desc-stress"></p>
+        <div class="bookshelf-container"><div class="shelf-title">A Library for Your Stressed Heart</div><div class="bookshelf" id="shelf-stress"></div></div>
+      </div>
+
+      <!-- BURNOUT SECTION -->
+      <div id="section-burnout" class="wellness-section theme-burnout">
+        <div class="wellness-decor" id="decor-burnout"></div>
+        <h2 class="wellness-title burntout-title">Burnt Out</h2>
+        <p class="wellness-desc" id="desc-burnout"></p>
+        <div class="bookshelf-container"><div class="shelf-title">A Library for Your Burnt Out Heart</div><div class="bookshelf" id="shelf-burnout"></div></div>
+      </div>
+
+      <!-- INSECURITY SECTION -->
+      <div id="section-insecurity" class="wellness-section theme-insecurity">
+        <div class="wellness-decor" id="decor-insecurity"></div>
+        <h2 class="wellness-title insecure-title">Insecure</h2>
+        <p class="wellness-desc" id="desc-insecurity"></p>
+        <div class="bookshelf-container"><div class="shelf-title">A Library for Your Insecure Heart</div><div class="bookshelf" id="shelf-insecurity"></div></div>
       </div>
     </section>
   </main>
@@ -398,6 +479,47 @@
 
   <script>
     // INITIAL DATA
+    const categoryThemes = {
+      loneliness: {
+        explanation: "You may feel disconnected or misunderstood by those around you. Like a vast, quiet, Cosmic Sky, your feelings are deep and waiting for a friendly breeze to bridge the distance.",
+        decorType: 'cloud', decorCount: 8,
+        recommendations: [
+          { title: "The Secret Garden", type: "Book", summary: "Mary Lennox, a sour-tempered orphan, discovers a locked garden. Alongside new friends, she finds that life can bloom again through connection and nature." },
+          { title: "One Piece Novel (A & B)", type: "Book", summary: "Stranded on a deserted island, Ace meets someone in the same situation. Together, they escape to start an adventure, determined to conquer fate." },
+          { title: "Isle of Dogs", type: "Movie", summary: "Set in Megasaki, where dogs are banished to Trash Island. A young boy sets out to find his dog Spots, proving loyalty bridges any distance." },
+          { title: "Project Hail Mary", type: "Movie", summary: "Ryland Grace wakes up on a spacecraft with no memory. He must solve a cosmic mystery and form an unexpected alliance light-years from Earth." }
+        ]
+      },
+      stress: {
+        explanation: "You are navigating significant pressure right now. Your energy is buzzing like a digital city; it's vibrant, but it's okay to find a quiet corner to unplug for a while.",
+        decorType: 'bubble', decorCount: 20,
+        recommendations: [
+          { title: "The Midnight Library", type: "Book", summary: "Nora Seed finds herself in a mystical library where every book represents a version of the life she could have lived based on different decisions." },
+          { title: "The Alchemist", type: "Book", summary: "Follow Santiago's journey from a shepherd boy to a treasure seeker, learning to listen to his heart and navigate the pressures of fate." },
+          { title: "Everything Everywhere All at Once", type: "Movie", summary: "A weary laundromat owner is swept into a multiverse adventure where she must connect with alternate versions of herself to save existence." }
+        ]
+      },
+      burnout: {
+        explanation: "Your energy reserves are low from pushing too hard. You're in the gentle, hazy space between day and rest. Prioritizing yourself isn't a luxury—it's how you shine again.",
+        decorType: 'glow', decorCount: 5,
+        recommendations: [
+          { title: "The Buried Giant", type: "Book", summary: "Axl and Beatrice set out to find their son through a mystical amnesiac mist, exploring the tension between remembering and choosing to forget." },
+          { title: "Soul", type: "Movie", summary: "Joe Gardner travels to a fantastical realm to learn what truly makes a soul, discovering that purpose is found in life's small, quiet moments." },
+          { title: "The Boy and the Heron", type: "Movie", summary: "Young Mahito ventures into a surreal world shared by the living and the dead, navigating a symbolic journey about grief, healing, and acceptance." },
+          { title: "Steven Universe: The Movie", type: "Movie", summary: "After peace is restored, Steven believes his battles are over until a new threat forces him to rediscover his strength and the importance of rest." }
+        ]
+      },
+      insecurity: {
+        explanation: "You often find yourself doubting your worth. Like a delicate mirror, you reflect beauty you don't always see in yourself. Be gentle with your heart today.",
+        decorType: 'sparkle', decorCount: 25,
+        recommendations: [
+          { title: "The Boy, the Mole, the Fox & the Horse", type: "Book", summary: "A gentle tale of four unlikely friends sharing lessons about kindness, courage, and the realization that you are enough just as you are." },
+          { title: "Anne of Green Gables", type: "Book", summary: "Anne's vivid imagination and warmth eventually win over her new community, showing that being 'different' is a strength that brings love." },
+          { title: "Spider-Man: Spider-Verse", type: "Movie", summary: "Miles Morales struggles with his identity as Spider-Man, eventually realizing that anyone can wear the mask if they have the courage to try." }
+        ]
+      }
+    };
+
     const defaultLetters = [
       { id: 1, title: "I feel small, hopeless", author: "Anonymous", tag: "insecurity", content: "I’m not good at anything, but I’m supposed to. I’ve studied in an environment where everyone is talented in almost everything. They just seem to know what to do all along and are capable of making their goals come true. While they go around, achieving their dreams, I’m stuck here trying to figure it out where to even start. I feel small, hopeless. I’m not used to this though, I used to be a star, a smart kid but not anymore. I don't want to go to school, I just feel like it's pointless as I’m gonna lose anyway. I hate myself for having such thoughts but I can't help it. I don't have any friends, I don't like what I’m majoring in but I can't tell anyone. Though I still want to shine, I still want the approval but not like this. I want people to recognize me for who I am, not what I’m mastering in. I’m still struggling but I hope one day, it will happen.", timestamp: Date.now() },
       { id: 2, title: "Insanely hopeful or maybe delusional", author: "Anonymous", tag: "loneliness", content: "I once had an amazing girlfriend for 4 years but he kicked my ass. I’ve always felt like I’m a loser and I was so lucky to have her eyes laid on. At the time, I thought I was wrong, I thought I had something special. She was everything I had back then, to be honest. But eventually, I was left behind. Everyday I run away from the fact that I was right and she realized it. I didn't know what to do, I had nothing left. I still hold on to the fact that somehow she still loves me and I have a chance. Anyways, that’s my biggest problem, insanely hopeful or maybe delusional. I go through old messages over and over again. I think about what I could have done to alter the result and unfortunately I had tons of ways. I didn't do it at the end and I torture myself with the thought that I’d hurted the one I loved the most. I want to explain myself, I want to say I’m sorry but I don't have the courage to. I’m working on myself and hopefully this will end.", timestamp: Date.now() - 10000 },
@@ -425,6 +547,63 @@
       if (id === 'public') renderLetters(letters, 'publicGrid');
     }
 
+    function initWellness() {
+      Object.keys(categoryThemes).forEach(cat => {
+        const theme = categoryThemes[cat];
+        document.getElementById(`desc-${cat}`).innerText = theme.explanation;
+        renderBookshelf(cat, `shelf-${cat}`);
+        createWellnessDecor(theme.decorType, theme.decorCount, `decor-${cat}`);
+      });
+    }
+
+    function getPlaceholderGradient(index, category) {
+      const palettes = {
+        loneliness: ['#0b1838', '#4d4177', '#3a60a0', '#88a5e0'],
+        stress: ['#AA0235', '#69021E', '#710755', '#021233'],
+        burnout: ['#090b0c', '#2f3559', '#7272b0', '#b7a8bd'],
+        insecurity: ['#dc571f', '#b22231', '#df7a5e', '#9b8786']
+      };
+      const p = palettes[category] || palettes.loneliness;
+      return `linear-gradient(135deg, ${p[index % p.length]}, ${p[(index + 1) % p.length]})`;
+    }
+
+    function renderBookshelf(category, shelfId) {
+      const shelf = document.getElementById(shelfId);
+      const books = categoryThemes[category].recommendations;
+      shelf.innerHTML = '';
+      books.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = 'book-card';
+        const grad = getPlaceholderGradient(index, category);
+        card.innerHTML = `
+          <div class="book-side book-front" style="background: ${grad}"><h4>${item.title}</h4></div>
+          <div class="book-side book-spine" style="background: ${grad}; filter: brightness(0.85);"><div class="book-spine-text">${item.title}</div></div>
+          <div class="book-side book-info"><div class="type">${item.type}</div><h3>${item.title}</h3><p>${item.summary}</p></div>`;
+        shelf.appendChild(card);
+      });
+    }
+
+    function createWellnessDecor(className, count, containerId) {
+      const container = document.getElementById(containerId);
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = className;
+        el.style.left = Math.random() * 100 + '%';
+        el.style.top = Math.random() * 100 + '%';
+        if (className === 'cloud') {
+          const size = Math.random() * 200 + 150 + 'px';
+          el.style.width = size; el.style.height = size;
+        } else if (className === 'bubble') {
+          const size = Math.random() * 40 + 10 + 'px';
+          el.style.width = size; el.style.height = size; el.style.animationDelay = Math.random() * 8 + 's';
+        } else if (className === 'glow') {
+          el.style.background = `rgba(${Math.random()*100+150}, ${Math.random()*100+150}, 255, 0.4)`;
+          el.style.animationDelay = Math.random() * 5 + 's';
+        } else if (className === 'sparkle') { el.style.animationDelay = Math.random() * 3 + 's'; }
+        container.appendChild(el);
+      }
+    }
+
     // RENDER FUNCTIONS
     function renderLetters(data, targetId) {
       const grid = document.getElementById(targetId);
@@ -436,12 +615,13 @@
         card.onclick = () => openLetter(letter.id);
         
         card.innerHTML = `
-          <div class="stamp">Post</div>
-          <div class="envelope-content">
+          <div class="envelope-flap"></div>
+          <div class="envelope-paper">
             <div class="envelope-tag">${letter.tag}</div>
             <div class="envelope-title">${letter.title}</div>
+            <div class="envelope-author">by ${letter.author || 'Anonymous'}</div>
           </div>
-          <div class="envelope-author">by ${letter.author || 'Anonymous'}</div>
+          <div class="envelope-front"></div>
         `;
         grid.appendChild(card);
       });
@@ -449,16 +629,6 @@
       if (data.length === 0) {
         grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 40px; opacity: 0.5;">No letters found here yet.</div>`;
       }
-    }
-
-    // SEARCH
-    function filterLetters() {
-      const term = document.getElementById('searchInput').value.toLowerCase();
-      const filtered = letters.filter(l => 
-        l.title.toLowerCase().includes(term) || 
-        l.content.toLowerCase().includes(term)
-      );
-      renderLetters(filtered, 'publicGrid');
     }
 
     // SUBMIT LETTER
@@ -505,7 +675,10 @@
 
     // INIT
     window.onload = () => {
-      renderLetters(letters, 'publicGrid');
+      initWellness();
+      const urlParams = new URLSearchParams(window.location.search);
+      const section = urlParams.get('section') || 'public';
+      showSection(section);
     };
   </script>
 </body>

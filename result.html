@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Your Results</title>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./fonts/children-signature/stylesheet.css">
+  <link rel="stylesheet" href="./fonts/tommys-first-alphabet/stylesheet.css">
+  <link rel="stylesheet" href="./fonts/arsenale-white/stylesheet.css">
+  <link rel="stylesheet" href="./fonts/my-ugly-handwriting/stylesheet.css">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { width: 100%; min-height: 100vh; overflow-x: hidden; scroll-behavior: smooth; margin: 0; padding: 0; }
@@ -19,42 +23,41 @@
       transition: background 1.5s ease;
     }
 
+    .lonely-title { font-family: 'ChildrenSignature', cursive !important; font-weight: normal !important; font-size: 5.5rem !important; letter-spacing: normal !important; line-height: 1.1; }
+    .stressed-title { font-family: 'TommysFirstAlphabet', cursive !important; font-weight: normal !important; font-size: 5.5rem !important; letter-spacing: normal !important; line-height: 1.1; }
+    .burntout-title { font-family: 'ArsenaleWhite', cursive !important; font-weight: normal !important; font-size: 5.5rem !important; letter-spacing: normal !important; line-height: 1.1; }
+    .insecure-title { font-family: 'MyUglyHandwriting', cursive !important; font-weight: normal !important; font-size: 5.5rem !important; letter-spacing: normal !important; line-height: 1.1; }
+
     /* THEME: Loneliness */
-    body.theme-loneliness { background: linear-gradient(180deg, #a5c9e1 0%, #cfd8dc 100%); color: #2c3e50; }
-    body.theme-loneliness .result-bar-fill { background: linear-gradient(90deg, #5dade2, #2e86c1); box-shadow: 0 0 15px rgba(46, 134, 193, 0.4); }
-    body.theme-loneliness .dominant-category { color: #1b4f72; }
+    body.theme-loneliness { background: linear-gradient(180deg, #0b1838 0%, #4d4177 100%); color: #c8ddf5; }
+    body.theme-loneliness .result-bar-fill { background: linear-gradient(90deg, #3a60a0, #88a5e0); box-shadow: 0 0 15px rgba(136, 165, 224, 0.4); }
+    body.theme-loneliness .dominant-category { color: #c8ddf5; text-shadow: 0 0 15px rgba(200, 221, 245, 0.3); }
     
     /* THEME: Stress */
-    body.theme-stress { background: linear-gradient(135deg, #00e5ff 0%, #b2ff59 100%); color: #1a2a2a; }
-    body.theme-stress .result-bar-fill { background: linear-gradient(90deg, #00acc1, #7cb342); box-shadow: 0 0 15px rgba(0, 172, 193, 0.4); }
-    body.theme-stress .dominant-category { color: #006064; }
+    body.theme-stress { background: linear-gradient(135deg, #AA0235 0%, #030206 100%); color: #fce4ec; }
+    body.theme-stress .result-bar-fill { background: linear-gradient(90deg, #69021E, #710755); box-shadow: 0 0 15px rgba(113, 7, 85, 0.4); }
+    body.theme-stress .dominant-category { color: #AA0235; text-shadow: 0 0 15px rgba(170, 2, 53, 0.3); }
 
     /* THEME: Burnout */
-    body.theme-burnout { background: linear-gradient(135deg, #e1bee7 0%, #ffccbc 100%); color: #4a148c; }
-    body.theme-burnout .result-bar-fill { background: linear-gradient(90deg, #9c27b0, #ff8a65); box-shadow: 0 0 15px rgba(156, 39, 176, 0.4); }
-    body.theme-burnout .dominant-category { color: #6a1b9a; }
+    body.theme-burnout { background: linear-gradient(135deg, #090b0c 0%, #2f3559 100%); color: #dcd5e5; }
+    body.theme-burnout .result-bar-fill { background: linear-gradient(90deg, #7272b0, #b7a8bd); box-shadow: 0 0 15px rgba(183, 168, 189, 0.4); }
+    body.theme-burnout .dominant-category { color: #dcd5e5; text-shadow: 0 0 15px rgba(220, 213, 229, 0.3); }
 
     /* THEME: Insecurity */
-    body.theme-insecurity { background: linear-gradient(135deg, #f8bbd0 0%, #e0e0e0 100%); color: #880e4f; }
-    body.theme-insecurity .result-bar-fill { background: linear-gradient(90deg, #e91e63, #9e9e9e); box-shadow: 0 0 15px rgba(233, 30, 99, 0.4); }
-    body.theme-insecurity .dominant-category { color: #c2185b; }
+    body.theme-insecurity { background: linear-gradient(135deg, #cac9c7 0%, #9b8786 100%); color: #333; }
+    body.theme-insecurity .result-bar-fill { background: linear-gradient(90deg, #dc571f, #b22231); box-shadow: 0 0 15px rgba(178, 34, 49, 0.4); }
+    body.theme-insecurity .dominant-category { color: #dc571f; text-shadow: 0 2px 5px rgba(0,0,0,0.1); }
 
     .quiz-results {
       position: relative;
       z-index: 10;
-      max-width: 800px;
+      max-width: 900px;
       width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      background: rgba(255, 255, 255, 0.25);
-      backdrop-filter: blur(25px) saturate(180%);
-      -webkit-backdrop-filter: blur(25px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.4);
-      border-radius: 40px;
       padding: 50px;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.1);
       opacity: 0;
       transform: translateY(30px);
       animation: fadeInResult 1s ease forwards 0.5s;
@@ -156,9 +159,8 @@
     #invitation-section {
       margin: 60px 0;
       padding: 50px 40px;
-      background: rgba(255, 255, 255, 0.15);
-      border-radius: 30px;
-      border: 1px dashed rgba(255, 255, 255, 0.4);
+      background: transparent;
+      border: none;
       position: relative;
       display: flex;
       flex-direction: column;
@@ -230,7 +232,7 @@
   <div id="bg-decorations" aria-hidden="true"></div>
 
   <div class="quiz-results">
-    <h2 id="result-subtitle">Your Communication Companion</h2>
+    <h2 id="result-subtitle">Your Current Emotional State</h2>
     <div id="dominant-result" class="dominant-category">Loading...</div>
     <div id="category-explanation" class="category-desc">Our heart is processing your answers.</div>
     
@@ -239,7 +241,7 @@
     </div>
 
     <section id="bookshelf-section">
-      <div class="shelf-title">A Library for Your Heart</div>
+      <div class="shelf-title" id="shelf-title-text">A Library for Your Heart</div>
       <div class="bookshelf" id="bookshelf"></div>
     </section>
 
@@ -261,7 +263,7 @@
   <script>
     const categoryThemes = {
       loneliness: {
-        title: "The Echoing Sky",
+        title: "Lonely",
         explanation: "You may feel disconnected or misunderstood by those around you. Like a vast, quiet sky, your feelings are deep and waiting for a friendly breeze to bridge the distance.",
         decor: () => createElements('cloud', 5),
         recommendations: [
@@ -272,7 +274,7 @@
         ]
       },
       stress: {
-        title: "The Electric Pulse",
+        title: "Stressed",
         explanation: "You are navigating significant pressure right now. Your energy is buzzing like a digital city; it's vibrant, but it's okay to find a quiet corner to unplug for a while.",
         decor: () => createElements('bubble', 15),
         recommendations: [
@@ -282,7 +284,7 @@
         ]
       },
       burnout: {
-        title: "The Soft Twilight",
+        title: "Burnt Out",
         explanation: "Your energy reserves are low from pushing too hard. You're in the gentle, hazy space between day and rest. Prioritizing yourself isn't a luxury—it's how you shine again.",
         decor: () => createElements('glow', 3),
         recommendations: [
@@ -293,7 +295,7 @@
         ]
       },
       insecurity: {
-        title: "The Shimmering Glass",
+        title: "Insecure",
         explanation: "You often find yourself doubting your worth. Like a delicate mirror, you reflect beauty you don't always see in yourself. Be gentle with your heart today.",
         decor: () => createElements('sparkle', 20),
         recommendations: [
@@ -306,10 +308,10 @@
 
     function getPlaceholderGradient(index, category) {
       const palettes = {
-        loneliness: ['#4facfe', '#00f2fe', '#a1c4fd'],
-        stress: ['#00e5ff', '#b2ff59', '#00b8d4'],
-        burnout: ['#f093fb', '#f5576c', '#ffecd2'],
-        insecurity: ['#ff9a9e', '#fecfef', '#cfd9df']
+        loneliness: ['#0b1838', '#4d4177', '#3a60a0', '#88a5e0'],
+        stress: ['#AA0235', '#69021E', '#710755', '#021233'],
+        burnout: ['#090b0c', '#2f3559', '#7272b0', '#b7a8bd'],
+        insecurity: ['#dc571f', '#b22231', '#df7a5e', '#9b8786']
       };
       const p = palettes[category] || palettes.loneliness;
       const color1 = p[index % p.length];
@@ -396,18 +398,29 @@
 
       // Apply Theme
       document.body.classList.add(`theme-${primaryResult}`);
-      document.getElementById('dominant-result').innerText = themeData.title;
+      const titleEl = document.getElementById('dominant-result');
+      titleEl.innerText = themeData.title;
+      const titleClasses = { loneliness: 'lonely-title', stress: 'stressed-title', burnout: 'burntout-title', insecurity: 'insecure-title' };
+      titleEl.classList.add(titleClasses[primaryResult]);
       document.getElementById('category-explanation').innerHTML = themeData.explanation;
       themeData.decor();
       renderBookshelf(primaryResult);
+      document.getElementById('shelf-title-text').innerText = `A Library for Your ${themeData.title} Heart`;
 
       // Render Bars
       const resultBarsDiv = document.getElementById('result-bars');
+      const displayNames = {
+        loneliness: "Lonely",
+        stress: "Stressed",
+        burnout: "Burnt Out",
+        insecurity: "Insecure"
+      };
+
       Object.keys(scores).forEach(cat => {
         const percentage = Math.round((scores[cat] / total) * 100);
         resultBarsDiv.innerHTML += `
           <div class="result-item">
-            <div class="result-label"><span>${cat}</span><span>${percentage}%</span></div>
+            <div class="result-label"><span>${displayNames[cat] || cat}</span><span>${percentage}%</span></div>
             <div class="result-bar-bg"><div class="result-bar-fill" style="width: ${percentage}%"></div></div>
           </div>`;
       });
