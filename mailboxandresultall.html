@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Digital Mailbox | Let's Share</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&family=Indie+Flower&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pastel-blue: #e3f2fd;
+      --pastel-pink: #fce4ec;
+      --pastel-green: #e8f5e9;
+      --pastel-purple: #f3e5f5;
+      --aero-blue: #81d4fa;
+      --text-main: #2c3e50;
+      --glass: rgba(255, 255, 255, 0.4);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(135deg, #a5c9e1 0%, #f3e5f5 50%, #e1bee7 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* NAVIGATION */
+    .top-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 70px;
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+      border-bottom: 1px solid rgba(255,255,255,0.3);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: clamp(10px, 3vw, 40px);
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-transform: lowercase;
+      padding: 8px 15px;
+      border-radius: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      background: white;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      color: #007A82;
+    }
+
+    .home-link { position: absolute; left: 30px; font-weight: 800; color: #007A82; text-decoration: none; }
+
+    /* CONTAINER */
+    main {
+      max-width: 1200px;
+      margin: 100px auto 60px;
+      padding: 0 20px;
+    }
+
+    .section { display: none; animation: fadeIn 0.6s ease-out forwards; }
+    .section.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1, h2, h3 { font-family: 'Indie Flower', cursive; margin-bottom: 20px; }
+    .section-header { text-align: center; margin-bottom: 40px; }
+    .section-header p { opacity: 0.7; font-style: italic; }
+
+    /* PUBLIC LIBRARY / GARDEN GRID */
+    .letter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 30px;
+      padding: 20px 0;
+    }
+
+    .search-box {
+      max-width: 500px;
+      margin: 0 auto 30px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 15px 25px;
+      border-radius: 30px;
+      border: 1px solid rgba(255,255,255,0.5);
+      background: var(--glass);
+      outline: none;
+      font-family: inherit;
+      transition: all 0.3s ease;
+    }
+    .search-box input:focus { background: white; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+
+    .share-btn-container { text-align: center; margin-bottom: 30px; }
+    .share-btn {
+      background: #007A82;
+      color: white;
+      border: none;
+      padding: 14px 35px;
+      border-radius: 30px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 1rem;
+      box-shadow: 0 5px 15px rgba(0, 122, 130, 0.2);
+    }
+    .share-btn:hover { background: #005a61; transform: translateY(-2px); box-shadow: 0 10px 20px rgba(0, 122, 130, 0.3); }
+
+    /* ENVELOPE CARD */
+    .envelope {
+      background: #fffef2;
+      padding: 25px;
+      border-radius: 2px;
+      box-shadow: 5px 5px 0px rgba(0,0,0,0.05), 0 10px 20px rgba(0,0,0,0.05);
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      border: 1px solid #f0efdf;
+      aspect-ratio: 4/3;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .envelope::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 50%;
+      background: linear-gradient(180deg, rgba(0,0,0,0.02) 0%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .envelope:hover {
+      transform: translateY(-8px) rotate(1deg);
+      box-shadow: 10px 15px 30px rgba(0,0,0,0.1);
+    }
+
+    .envelope-tag {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 800;
+      color: #007A82;
+      margin-bottom: 10px;
+    }
+
+    .envelope-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 10px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .envelope-author {
+      font-size: 0.8rem;
+      opacity: 0.6;
+      font-style: italic;
+    }
+
+    .stamp {
+      position: absolute;
+      top: 15px; right: 15px;
+      width: 40px; height: 50px;
+      border: 2px dashed #ddd;
+      background: var(--pastel-pink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.5rem;
+      transform: rotate(5deg);
+    }
+
+    /* TO SOMEONE - WRITE SECTION */
+    .write-container {
+      max-width: 700px;
+      margin: 0 auto;
+      background: white;
+      padding: 40px;
+      border-radius: 30px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+    }
+
+    .input-group { margin-bottom: 25px; }
+    .input-group label { display: block; font-weight: 700; margin-bottom: 8px; font-size: 0.9rem; }
+    .input-group input, .input-group textarea, .input-group select {
+      width: 100%;
+      padding: 15px;
+      border-radius: 15px;
+      border: 1px solid #eee;
+      background: #f9f9f9;
+      font-family: inherit;
+      outline: none;
+      transition: border 0.3s;
+    }
+    .input-group input:focus, .input-group textarea:focus { border-color: #a1c4fd; background: white; }
+    .input-group textarea { height: 250px; resize: none; }
+
+    .submit-btn {
+      width: 100%;
+      padding: 18px;
+      background: #007A82;
+      color: white;
+      border: none;
+      border-radius: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .submit-btn:hover { background: #005a61; transform: translateY(-2px); box-shadow: 0 10px 20px rgba(0, 122, 130, 0.2); }
+
+    /* MODAL */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.2);
+      backdrop-filter: blur(5px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-content {
+      background: #fffef2;
+      width: 100%;
+      max-width: 600px;
+      max-height: 80vh;
+      overflow-y: auto;
+      padding: 50px;
+      border-radius: 5px;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+      position: relative;
+      animation: paperOpen 0.5s ease-out;
+    }
+
+    @keyframes paperOpen {
+      from { transform: scale(0.9) translateY(20px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .modal-close { position: absolute; top: 20px; right: 20px; cursor: pointer; border: none; background: none; font-size: 1.5rem; }
+    .modal-body h2 { font-size: 2rem; margin-bottom: 20px; color: #1a1a1a; }
+    .modal-body p { line-height: 1.8; white-space: pre-wrap; color: #444; margin-bottom: 30px; }
+    
+    /* WELLNESS SECTION */
+    .wellness-container { 
+      max-width: 900px; 
+      margin: 0 auto; 
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); 
+      gap: 30px; 
+    }
+    .wellness-card {
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+      padding: 30px;
+      border-radius: 30px;
+      border: 1px solid rgba(255,255,255,0.5);
+      transition: transform 0.3s;
+    }
+    .wellness-card:hover { transform: translateY(-5px); background: rgba(255,255,255,0.8); }
+    .wellness-card h3 { font-size: 1.6rem; margin-bottom: 10px; color: #007A82; }
+    .wellness-card p { line-height: 1.6; font-size: 0.95rem; opacity: 0.9; color: var(--text-main); }
+
+    @media (max-width: 600px) {
+      .modal-content { padding: 30px; }
+      .write-container { padding: 25px; }
+      .wellness-container { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="top-nav">
+    <a href="index.html" class="home-link">Let's Share</a>
+    <ul class="nav-links">
+      <li><a href="#" class="active" onclick="showSection('public')">public letters</a></li>
+      <li><a href="#" onclick="showSection('wellness')">wellness guidance</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- PUBLIC LIBRARY -->
+    <section id="public" class="section active">
+      <div class="section-header">
+        <h1>Public Letter Library</h1>
+        <p>Words from hearts across the digital sea.</p>
+      </div>
+      <div class="share-btn-container">
+        <button class="share-btn" onclick="showSection('write')">share yours</button>
+      </div>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search by title or content..." oninput="filterLetters()">
+      </div>
+      <div id="publicGrid" class="letter-grid">
+        <!-- Letters injected here -->
+      </div>
+    </section>
+
+    <!-- WRITE SECTION -->
+    <section id="write" class="section">
+      <div class="section-header">
+        <h1>Share Yours</h1>
+        <p>Your words might be the light someone else needs.</p>
+      </div>
+      <div class="write-container">
+        <form id="letterForm" onsubmit="saveLetter(event)">
+          <div class="input-group">
+            <label>Title</label>
+            <input type="text" id="letterTitle" placeholder="Give your letter a name..." required>
+          </div>
+          <div class="input-group">
+            <label>From (Optional)</label>
+            <input type="text" id="letterAuthor" placeholder="Anonymous">
+          </div>
+          <div class="input-group">
+            <label>Category</label>
+            <select id="letterTag">
+              <option value="general">General</option>
+              <option value="loneliness">Loneliness</option>
+              <option value="stress">Stress</option>
+              <option value="burnout">Burnout</option>
+              <option value="insecurity">Insecurity</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label>Your Message</label>
+            <textarea id="letterContent" placeholder="Write from the heart..." required></textarea>
+          </div>
+          <button type="submit" class="submit-btn">Send into the Mailbox</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- WELLNESS GUIDANCE -->
+    <section id="wellness" class="section">
+      <div class="section-header">
+        <h1>Wellness Guidance</h1>
+        <p>Understanding the echoes of your heart.</p>
+      </div>
+      <div class="wellness-container">
+        <div class="wellness-card">
+          <h3>The Echoing Sky</h3>
+          <p><strong>Loneliness:</strong> You may feel disconnected or misunderstood by those around you. Like a vast, quiet sky, your feelings are deep and waiting for a friendly breeze to bridge the distance.</p>
+        </div>
+        <div class="wellness-card">
+          <h3>The Electric Pulse</h3>
+          <p><strong>Stress:</strong> You are navigating significant pressure right now. Your energy is buzzing like a digital city; it's vibrant, but it's okay to find a quiet corner to unplug for a while.</p>
+        </div>
+        <div class="wellness-card">
+          <h3>The Soft Twilight</h3>
+          <p><strong>Burnout:</strong> Your energy reserves are low from pushing too hard. You're in the gentle, hazy space between day and rest. Prioritizing yourself isn't a luxury—it's how you shine again.</p>
+        </div>
+        <div class="wellness-card">
+          <h3>The Shimmering Glass</h3>
+          <p><strong>Insecurity:</strong> You often find yourself doubting your worth. Like a delicate mirror, you reflect beauty you don't always see in yourself. Be gentle with your heart today.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- LETTER MODAL -->
+  <div id="letterModal" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <div class="modal-body" id="modalBody">
+        <!-- Content injected here -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // INITIAL DATA
+    const defaultLetters = [
+      { id: 1, title: "I feel small, hopeless", author: "Anonymous", tag: "insecurity", content: "I’m not good at anything, but I’m supposed to. I’ve studied in an environment where everyone is talented in almost everything. They just seem to know what to do all along and are capable of making their goals come true. While they go around, achieving their dreams, I’m stuck here trying to figure it out where to even start. I feel small, hopeless. I’m not used to this though, I used to be a star, a smart kid but not anymore. I don't want to go to school, I just feel like it's pointless as I’m gonna lose anyway. I hate myself for having such thoughts but I can't help it. I don't have any friends, I don't like what I’m majoring in but I can't tell anyone. Though I still want to shine, I still want the approval but not like this. I want people to recognize me for who I am, not what I’m mastering in. I’m still struggling but I hope one day, it will happen.", timestamp: Date.now() },
+      { id: 2, title: "Insanely hopeful or maybe delusional", author: "Anonymous", tag: "loneliness", content: "I once had an amazing girlfriend for 4 years but he kicked my ass. I’ve always felt like I’m a loser and I was so lucky to have her eyes laid on. At the time, I thought I was wrong, I thought I had something special. She was everything I had back then, to be honest. But eventually, I was left behind. Everyday I run away from the fact that I was right and she realized it. I didn't know what to do, I had nothing left. I still hold on to the fact that somehow she still loves me and I have a chance. Anyways, that’s my biggest problem, insanely hopeful or maybe delusional. I go through old messages over and over again. I think about what I could have done to alter the result and unfortunately I had tons of ways. I didn't do it at the end and I torture myself with the thought that I’d hurted the one I loved the most. I want to explain myself, I want to say I’m sorry but I don't have the courage to. I’m working on myself and hopefully this will end.", timestamp: Date.now() - 10000 },
+      { id: 3, title: "My love for chess", author: "Anonymous", tag: "insecurity", content: "I really love chess. I have played it since I was around 7-8 years old. I had a wooden chessboard which I loved and usually played against my dad. One day, I was sitting in my brother's room. I don't know what I was doing, but I remember very well that moment when my mom raged in, took my chessboard and smashed it. From that day on, I didn't play chess anymore to today. I started finding back my love and passion for chess and trying to play it again. That day is kinda a nightmare to me, now my mom doesn't remember anything about it and I don't blame her, I was hurt but I can't stay mad at her forever. Since I am loving chess again, I really want to share it with someone. But- I chickened out every time I tried. There's a feeling inside of me that I feel ashamed of people knowing my love for chess. I think I know I’m not a good player at all and my knowledge is not much. And then I kinda just keep it for myself. Sometimes, despite desperately wanting to talk to other chess players, I kept silent. I still love chess and want to play it with someone who won't judge me for my skill.", timestamp: Date.now() - 20000 },
+      { id: 4, title: "Ashamed of telling people", author: "Anonymous", tag: "loneliness", content: "I think maybe one of the main reasons I choose to suffer alone is the pain of losing them. I lost the most beautiful part of my life, lost the energy, the positive thoughts, lost the beauty used to surround me. I followed them and left them behind thinking one day I will come back, but it's too late. The most painful part about it is that they are still there but they aren't mine any longer. I don't have a chance to visit them one more time. And the pain never stopped growing, it just ate me little by little, days to days. Not a single day, a minute, a second that I stopped thinking about them. And again, I feel ashamed of telling people about this. I thought that they would think that this is ridiculous, and not worth crying about.", timestamp: Date.now() - 30000 }
+    ];
+
+    let letters = JSON.parse(localStorage.getItem('letters_data')) || defaultLetters;
+
+    // SECTION NAVIGATION
+    function showSection(id) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      const navLinks = document.querySelectorAll('.nav-links a');
+      navLinks.forEach(a => a.classList.remove('active'));
+      
+      const target = document.getElementById(id);
+      if (target) target.classList.add('active');
+
+      if (id === 'public' || id === 'write') {
+        navLinks[0].classList.add('active');
+      } else if (id === 'wellness') {
+        navLinks[1].classList.add('active');
+      }
+
+      if (id === 'public') renderLetters(letters, 'publicGrid');
+    }
+
+    // RENDER FUNCTIONS
+    function renderLetters(data, targetId) {
+      const grid = document.getElementById(targetId);
+      grid.innerHTML = '';
+      
+      data.sort((a,b) => b.timestamp - a.timestamp).forEach(letter => {
+        const card = document.createElement('div');
+        card.className = 'envelope';
+        card.onclick = () => openLetter(letter.id);
+        
+        card.innerHTML = `
+          <div class="stamp">Post</div>
+          <div class="envelope-content">
+            <div class="envelope-tag">${letter.tag}</div>
+            <div class="envelope-title">${letter.title}</div>
+          </div>
+          <div class="envelope-author">by ${letter.author || 'Anonymous'}</div>
+        `;
+        grid.appendChild(card);
+      });
+
+      if (data.length === 0) {
+        grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 40px; opacity: 0.5;">No letters found here yet.</div>`;
+      }
+    }
+
+    // SEARCH
+    function filterLetters() {
+      const term = document.getElementById('searchInput').value.toLowerCase();
+      const filtered = letters.filter(l => 
+        l.title.toLowerCase().includes(term) || 
+        l.content.toLowerCase().includes(term)
+      );
+      renderLetters(filtered, 'publicGrid');
+    }
+
+    // SUBMIT LETTER
+    function saveLetter(e) {
+      e.preventDefault();
+      const newLetter = {
+        id: Date.now(),
+        title: document.getElementById('letterTitle').value,
+        author: document.getElementById('letterAuthor').value || 'Anonymous',
+        tag: document.getElementById('letterTag').value,
+        content: document.getElementById('letterContent').value,
+        timestamp: Date.now()
+      };
+
+      letters.push(newLetter);
+      localStorage.setItem('letters_data', JSON.stringify(letters));
+      
+      document.getElementById('letterForm').reset();
+      alert('Your letter has been sent to the public library.');
+      showSection('public');
+    }
+
+    // MODAL LOGIC
+    function openLetter(id) {
+      const letter = letters.find(l => l.id === id);
+      if (!letter) return;
+
+      const modal = document.getElementById('letterModal');
+      const body = document.getElementById('modalBody');
+
+      body.innerHTML = `
+        <div class="envelope-tag" style="margin-bottom: 5px;">${letter.tag}</div>
+        <div style="font-size: 0.8rem; opacity: 0.5; margin-bottom: 20px;">${new Date(letter.timestamp).toLocaleDateString()}</div>
+        <h2>${letter.title}</h2>
+        <p>${letter.content}</p>
+        <div style="text-align: right; font-family: 'Indie Flower', cursive; font-size: 1.2rem;">— ${letter.author}</div>
+      `;
+      modal.style.display = 'flex';
+    }
+
+    function closeModal(e) {
+      document.getElementById('letterModal').style.display = 'none';
+    }
+
+    // INIT
+    window.onload = () => {
+      renderLetters(letters, 'publicGrid');
+    };
+  </script>
+</body>
+</html>
