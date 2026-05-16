@@ -35,10 +35,10 @@
                          url('https://i.pinimg.com/736x/87/b1/85/87b1859738699ed2c846b115db3541e2.jpg');
     }
 
-    .lonely-title { font-family: 'ChildrenSignature', cursive !important; font-weight: normal !important; font-size: 5rem !important; line-height: 1.2; }
-    .stressed-title { font-family: 'TommysFirstAlphabet', cursive !important; font-weight: normal !important; font-size: 5rem !important; line-height: 1.2; }
-    .burntout-title { font-family: 'ArsenaleWhite', cursive !important; font-weight: normal !important; font-size: 5rem !important; line-height: 1.2; }
-    .insecure-title { font-family: 'MyUglyHandwriting', cursive !important; font-weight: normal !important; font-size: 5rem !important; line-height: 1.2; }
+    .lonely-title { font-family: 'ChildrenSignature', cursive !important; font-weight: normal !important; font-size: calc(5rem + 40px) !important; line-height: 1.2; }
+    .stressed-title { font-family: 'TommysFirstAlphabet', cursive !important; font-weight: normal !important; font-size: calc(5rem + 40px) !important; line-height: 1.2; }
+    .burntout-title { font-family: 'ArsenaleWhite', cursive !important; font-weight: normal !important; font-size: calc(5rem + 40px) !important; line-height: 1.2; }
+    .insecure-title { font-family: 'MyUglyHandwriting', cursive !important; font-weight: normal !important; font-size: calc(5rem + 40px) !important; line-height: 1.2; }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     
@@ -352,7 +352,7 @@
     .wellness-section.theme-burnout { background-image: var(--bg-burnout); color: #dcd5e5; }
     .wellness-section.theme-insecurity { background-image: var(--bg-insecurity); color: #333; }
 
-    .wellness-title { font-size: 3.5rem; font-weight: 800; margin-bottom: 20px; }
+    .wellness-title { font-size: calc(3.5rem + 40px); font-weight: 800; margin-bottom: 20px; }
     .wellness-desc { font-size: 1.25rem; max-width: 800px; margin: 0 auto 50px; line-height: 1.7; opacity: 0.9; }
 
     /* BOOKSHELF STYLES */
@@ -530,8 +530,10 @@
           { title: "The Secret Garden", type: "Book", summary: "Mary Lennox, a sour-tempered orphan, discovers a locked garden. Alongside new friends, she finds that life can bloom again through connection and nature." },
           { title: "One Piece Novel (A & B)", type: "Book", summary: "Stranded on a deserted island, Ace meets someone in the same situation. Together, they escape to start an adventure, determined to conquer fate." },
           { title: "Isle of Dogs", type: "Movie", summary: "Set in Megasaki, where dogs are banished to Trash Island. A young boy sets out to find his dog Spots, proving loyalty bridges any distance." },
-          { title: "Project Hail Mary", type: "Movie", summary: "Ryland Grace wakes up on a spacecraft with no memory. He must solve a cosmic mystery and form an unexpected alliance light-years from Earth." }
-        ]
+          { title: "Project Hail Mary", type: "Book", summary: "Ryland Grace wakes up on a spacecraft with no memory. He must solve a cosmic mystery and form an unexpected alliance light-years from Earth." },
+          { title: "Lampie and the Children of the Sea", type: "Book", summary: "A tale of a lighthouse keeper's daughter and her adventures with mermaids and pirates.", isFav: true },
+          { title: "The Boy, the Mole, the Fox and the Horse", type: "Book", summary: "A gentle tale of four unlikely friends sharing lessons about kindness, courage, and the realization that you are enough just as you are.", isFav: true }
+        ],
       },
       stress: {
         explanation: "Stress can be defined as a state of worry or mental tension caused by a difficult situation. Stress is a natural human response that prompts us to address challenges and threats in our lives. Everyone experiences stress to some degree. The way we respond to stress, however, makes a big difference to our overall well-being.",
@@ -539,8 +541,10 @@
         recommendations: [
           { title: "The Midnight Library", type: "Book", summary: "Nora Seed finds herself in a mystical library where every book represents a version of the life she could have lived based on different decisions." },
           { title: "The Alchemist", type: "Book", summary: "Follow Santiago's journey from a shepherd boy to a treasure seeker, learning to listen to his heart and navigate the pressures of fate." },
-          { title: "Everything Everywhere All at Once", type: "Movie", summary: "A weary laundromat owner is swept into a multiverse adventure where she must connect with alternate versions of herself to save existence." }
-        ]
+          { title: "Everything Everywhere All at Once", type: "Movie", summary: "A weary laundromat owner is swept into a multiverse adventure where she must connect with alternate versions of herself to save existence." },
+          { title: "Avatar: The Last Airbender", type: "TV Series", summary: "A young boy, the Avatar, must master all four elements to bring peace to the world.", isFav: true },
+          { title: "Project Hail Mary", type: "Book", summary: "Ryland Grace wakes up on a spacecraft with no memory. He must solve a cosmic mystery and form an unexpected alliance light-years from Earth.", isFav: true }
+        ],
       },
       burnout: {
         explanation: "Burnout is a term used to describe a state of physical, mental and emotional exhaustion, often related to workplace stress. While it’s not classified as a mental health condition, it’s closely linked to our mental health.",
@@ -549,8 +553,10 @@
           { title: "The Buried Giant", type: "Book", summary: "Axl and Beatrice set out to find their son through a mystical amnesiac mist, exploring the tension between remembering and choosing to forget." },
           { title: "Soul", type: "Movie", summary: "Joe Gardner travels to a fantastical realm to learn what truly makes a soul, discovering that purpose is found in life's small, quiet moments." },
           { title: "The Boy and the Heron", type: "Movie", summary: "Young Mahito ventures into a surreal world shared by the living and the dead, navigating a symbolic journey about grief, healing, and acceptance." },
-          { title: "Steven Universe: The Movie", type: "Movie", summary: "After peace is restored, Steven believes his battles are over until a new threat forces him to rediscover his strength and the importance of rest." }
-        ]
+          { title: "Steven Universe: The Movie", type: "Movie", summary: "After peace is restored, Steven believes his battles are over until a new threat forces him to rediscover his strength and the importance of rest." },
+          { title: "The Miraculous Journey of Edward Tulane", type: "Book", summary: "A vain china rabbit goes on an extraordinary journey, learning about love, loss, and the importance of connection.", isFav: true },
+          { title: "Dead Poets Society", type: "Movie", summary: "An unconventional English teacher inspires his students to seize the day and live life to the fullest.", isFav: true }
+        ],
       },
       insecurity: {
         explanation: "Insecurity is the emotion associated with a lack of confidence within oneself. It is often associated with feelings of fear and uncertainty, especially surrounding one's abilities.",
@@ -558,8 +564,10 @@
         recommendations: [
           { title: "The Boy, the Mole, the Fox & the Horse", type: "Book", summary: "A gentle tale of four unlikely friends sharing lessons about kindness, courage, and the realization that you are enough just as you are." },
           { title: "Anne of Green Gables", type: "Book", summary: "Anne's vivid imagination and warmth eventually win over her new community, showing that being 'different' is a strength that brings love." },
-          { title: "Spider-Man: Spider-Verse", type: "Movie", summary: "Miles Morales struggles with his identity as Spider-Man, eventually realizing that anyone can wear the mask if they have the courage to try." }
-        ]
+          { title: "Spider-Man: Spider-Verse", type: "Movie", summary: "Miles Morales struggles with his identity as Spider-Man, eventually realizing that anyone can wear the mask if they have the courage to try." },
+          { title: "One Piece novel A & B", type: "Book", summary: "Stranded on a deserted island, Ace meets someone in the same situation. Together, they escape to start an adventure, determined to conquer fate.", isFav: true },
+          { title: "Better Call Saul", type: "TV Series", summary: "The evolution of Jimmy McGill, a small-time lawyer, into the morally compromised criminal defense attorney Saul Goodman.", isFav: true }
+        ],
       }
     };
 
@@ -610,11 +618,9 @@
       return `linear-gradient(135deg, ${p[index % p.length]}, ${p[(index + 1) % p.length]})`;
     }
 
-    function renderBookshelf(category, shelfId) {
-      const shelf = document.getElementById(shelfId);
-      const books = categoryThemes[category].recommendations;
-      shelf.innerHTML = '';
-      books.forEach((item, index) => {
+    // Helper function to render a list of book/movie cards
+    function renderBookCards(items, category, targetElement) {
+      items.forEach((item, index) => {
         const card = document.createElement('div');
         card.className = 'book-card';
         
@@ -624,12 +630,22 @@
         card.style.height = `${randomHeight}px`;
 
         const grad = getPlaceholderGradient(index, category);
+        const summaryText = item.isFav ? `${item.summary}<br><br><span style="font-weight: 700;">★ Personal favorite</span>` : item.summary;
         card.innerHTML = `
           <div class="book-side book-front" style="background: ${grad}"><h4>${item.title}</h4></div>
           <div class="book-side book-spine" style="background: ${grad}; filter: brightness(0.85); width: ${randomWidth}px;"><div class="book-spine-text">${item.title}</div></div>
-          <div class="book-side book-info"><div class="type">${item.type}</div><h3>${item.title}</h3><p>${item.summary}</p></div>`;
-        shelf.appendChild(card);
+          <div class="book-side book-info"><div class="type">${item.type}</div><h3>${item.title}</h3><p>${summaryText}</p></div>`;
+        targetElement.appendChild(card);
       });
+    }
+
+    function renderBookshelf(category, shelfId) {
+      const shelf = document.getElementById(shelfId);
+      shelf.innerHTML = ''; // Clear existing content for recommendations
+
+      // Render recommendations
+      const recommendations = categoryThemes[category].recommendations;
+      renderBookCards(recommendations, category, shelf);
     }
 
     function createWellnessDecor(className, count, containerId) {

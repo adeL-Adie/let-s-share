@@ -36,10 +36,10 @@
 
     h1, h2, h3, h4, .section-title, .page-title, .shelf-title { font-family: 'Pagkaki', sans-serif; }
 
-    .lonely-title { font-family: 'ChildrenSignature', cursive !important; font-weight: normal !important; font-size: 5.5rem !important; letter-spacing: normal !important; line-height: 1.1; }
-    .stressed-title { font-family: 'TommysFirstAlphabet', cursive !important; font-weight: normal !important; font-size: 5.5rem !important; letter-spacing: normal !important; line-height: 1.1; }
-    .burntout-title { font-family: 'ArsenaleWhite', cursive !important; font-weight: normal !important; font-size: 5.5rem !important; letter-spacing: normal !important; line-height: 1.1; }
-    .insecure-title { font-family: 'MyUglyHandwriting', cursive !important; font-weight: normal !important; font-size: 5.5rem !important; letter-spacing: normal !important; line-height: 1.1; }
+    .lonely-title { font-family: 'ChildrenSignature', cursive !important; font-weight: normal !important; font-size: calc(5.5rem + 40px) !important; letter-spacing: normal !important; line-height: 1.1; }
+    .stressed-title { font-family: 'TommysFirstAlphabet', cursive !important; font-weight: normal !important; font-size: calc(5.5rem + 40px) !important; letter-spacing: normal !important; line-height: 1.1; }
+    .burntout-title { font-family: 'ArsenaleWhite', cursive !important; font-weight: normal !important; font-size: calc(5.5rem + 40px) !important; letter-spacing: normal !important; line-height: 1.1; }
+    .insecure-title { font-family: 'MyUglyHandwriting', cursive !important; font-weight: normal !important; font-size: calc(5.5rem + 40px) !important; letter-spacing: normal !important; line-height: 1.1; }
 
     /* THEME: Loneliness */
     body.theme-loneliness { 
@@ -303,7 +303,9 @@
           { title: "The Secret Garden", type: "Book", summary: "Mary Lennox, a sour-tempered orphan, discovers a locked garden. Alongside new friends, she finds that life can bloom again through connection and nature." },
           { title: "One Piece Novel (A & B)", type: "Book", summary: "Stranded on a deserted island, Ace meets someone in the same situation. Together, they escape to start an adventure, determined to conquer fate." },
           { title: "Isle of Dogs", type: "Movie", summary: "Set in Megasaki, where dogs are banished to Trash Island. A young boy sets out to find his dog Spots, proving loyalty bridges any distance." },
-          { title: "Project Hail Mary", type: "Movie", summary: "Ryland Grace wakes up on a spacecraft with no memory. He must solve a cosmic mystery and form an unexpected alliance light-years from Earth." }
+          { title: "Project Hail Mary", type: "Book", summary: "Ryland Grace wakes up on a spacecraft with no memory. He must solve a cosmic mystery and form an unexpected alliance light-years from Earth." },
+          { title: "Lampie and the Children of the Sea", type: "Book", summary: "A tale of a lighthouse keeper's daughter and her adventures with mermaids and pirates.", isFav: true },
+          { title: "The Boy, the Mole, the Fox and the Horse", type: "Book", summary: "A gentle tale of four unlikely friends sharing lessons about kindness, courage, and the realization that you are enough just as you are.", isFav: true }
         ]
       },
       stress: {
@@ -313,7 +315,9 @@
         recommendations: [
           { title: "The Midnight Library", type: "Book", summary: "Nora Seed finds herself in a mystical library where every book represents a version of the life she could have lived based on different decisions." },
           { title: "The Alchemist", type: "Book", summary: "Follow Santiago's journey from a shepherd boy to a treasure seeker, learning to listen to his heart and navigate the pressures of fate." },
-          { title: "Everything Everywhere All at Once", type: "Movie", summary: "A weary laundromat owner is swept into a multiverse adventure where she must connect with alternate versions of herself to save existence." }
+          { title: "Everything Everywhere All At Once", type: "Movie", summary: "A weary laundromat owner is swept into a multiverse adventure where she must connect with alternate versions of herself to save existence." },
+          { title: "Avatar: The Last Airbender", type: "TV Series", summary: "A young boy, the Avatar, must master all four elements to bring peace to the world.", isFav: true },
+          { title: "Project Hail Mary", type: "Book", summary: "Ryland Grace wakes up on a spacecraft with no memory. He must solve a cosmic mystery and form an unexpected alliance light-years from Earth.", isFav: true }
         ]
       },
       burnout: {
@@ -324,7 +328,9 @@
           { title: "The Buried Giant", type: "Book", summary: "Axl and Beatrice set out to find their son through a mystical amnesiac mist, exploring the tension between remembering and choosing to forget." },
           { title: "Soul", type: "Movie", summary: "Joe Gardner travels to a fantastical realm to learn what truly makes a soul, discovering that purpose is found in life's small, quiet moments." },
           { title: "The Boy and the Heron", type: "Movie", summary: "Young Mahito ventures into a surreal world shared by the living and the dead, navigating a symbolic journey about grief, healing, and acceptance." },
-          { title: "Steven Universe: The Movie", type: "Movie", summary: "After peace is restored, Steven believes his battles are over until a new threat forces him to rediscover his strength and the importance of rest." }
+          { title: "Steven Universe: The Movie", type: "Movie", summary: "After peace is restored, Steven believes his battles are over until a new threat forces him to rediscover his strength and the importance of rest." },
+          { title: "The Miraculous Journey of Edward Tulane", type: "Book", summary: "A vain china rabbit goes on an extraordinary journey, learning about love, loss, and the importance of connection.", isFav: true },
+          { title: "Dead Poets Society", type: "Movie", summary: "An unconventional English teacher inspires his students to seize the day and live life to the fullest.", isFav: true }
         ]
       },
       insecurity: {
@@ -334,7 +340,9 @@
         recommendations: [
           { title: "The Boy, the Mole, the Fox & the Horse", type: "Book", summary: "A gentle tale of four unlikely friends sharing lessons about kindness, courage, and the realization that you are enough just as you are." },
           { title: "Anne of Green Gables", type: "Book", summary: "Anne's vivid imagination and warmth eventually win over her new community, showing that being 'different' is a strength that brings love." },
-          { title: "Spider-Man: Spider-Verse", type: "Movie", summary: "Miles Morales struggles with his identity as Spider-Man, eventually realizing that anyone can wear the mask if they have the courage to try." }
+          { title: "Spider-Man: Spider-Verse", type: "Movie", summary: "Miles Morales struggles with his identity as Spider-Man, eventually realizing that anyone can wear the mask if they have the courage to try." },
+          { title: "One Piece novel A & B", type: "Book", summary: "Stranded on a deserted island, Ace meets someone in the same situation. Together, they escape to start an adventure, determined to conquer fate.", isFav: true },
+          { title: "Better Call Saul", type: "TV Series", summary: "The evolution of Jimmy McGill, a small-time lawyer, into the morally compromised criminal defense attorney Saul Goodman.", isFav: true }
         ]
       }
     };
@@ -352,36 +360,34 @@
       return `linear-gradient(135deg, ${color1}, ${color2})`;
     }
 
-    function renderBookshelf(category) {
-      const shelf = document.getElementById('bookshelf');
-      const books = categoryThemes[category].recommendations;
-      shelf.innerHTML = '';
-
-      books.forEach((item, index) => {
+    function renderBookCards(items, category, targetElement) {
+      items.forEach((item, index) => {
         const card = document.createElement('div');
         card.className = 'book-card';
         
-        const randomWidth = 45 + Math.floor(Math.random() * 25); // 45px to 70px
-        const randomHeight = 310 + Math.floor(Math.random() * 40); // 310px to 350px
+        const randomWidth = 45 + Math.floor(Math.random() * 25);
+        const randomHeight = 310 + Math.floor(Math.random() * 40);
         card.style.width = `${randomWidth}px`;
         card.style.height = `${randomHeight}px`;
 
         const grad = getPlaceholderGradient(index, category);
+        const summaryText = item.isFav ? `${item.summary}<br><br><span style="font-weight: 700;">★ Personal favorite</span>` : item.summary;
         card.innerHTML = `
-          <div class="book-side book-front" style="background: ${grad}">
-            <h4>${item.title}</h4>
-          </div>
-          <div class="book-side book-spine" style="background: ${grad}; filter: brightness(0.85); width: ${randomWidth}px;">
-            <div class="book-spine-text">${item.title}</div>
-          </div>
-          <div class="book-side book-info">
-            <div class="type">${item.type}</div>
-            <h3>${item.title}</h3>
-            <p>${item.summary}</p>
-          </div>
-        `;
-        shelf.appendChild(card);
+          <div class="book-side book-front" style="background: ${grad}"><h4>${item.title}</h4></div>
+          <div class="book-side book-spine" style="background: ${grad}; filter: brightness(0.85); width: ${randomWidth}px;"><div class="book-spine-text">${item.title}</div></div>
+          <div class="book-side book-info"><div class="type">${item.type}</div><h3>${item.title}</h3><p>${summaryText}</p></div>`;
+        targetElement.appendChild(card);
       });
+    }
+
+    function renderBookshelf(category) {
+      const shelf = document.getElementById('bookshelf');
+      
+      // Clear main recommendations
+      shelf.innerHTML = '';
+
+      const recommendations = categoryThemes[category].recommendations;
+      renderBookCards(recommendations, category, shelf);
     }
 
     function createElements(className, count) {
