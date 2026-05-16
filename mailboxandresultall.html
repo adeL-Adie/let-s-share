@@ -5,11 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Digital Mailbox | Let's Share</title>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&family=Indie+Flower&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./fonts/children-signature/stylesheet.css">
-  <link rel="stylesheet" href="./fonts/tommys-first-alphabet/stylesheet.css">
-  <link rel="stylesheet" href="./fonts/arsenale-white/stylesheet.css">
-  <link rel="stylesheet" href="./fonts/my-ugly-handwriting/stylesheet.css">
+  <link rel="stylesheet" href="ChildrenSignature/stylesheet.css">
+  <link rel="stylesheet" href="TommysFirstAlphabet/stylesheet.css">
+  <link rel="stylesheet" href="ArsenaleWhite/stylesheet.css">
+  <link rel="stylesheet" href="MyUglyHandwriting/stylesheet.css">
   <style>
+    @font-face {
+      font-family: 'Pagkaki';
+      src: url('Pagkaki/Pagkaki.ttf') format('truetype');
+    }
+
     :root {
       --pastel-blue: #e3f2fd;
       --pastel-pink: #fce4ec;
@@ -20,10 +25,14 @@
       --glass: rgba(255, 255, 255, 0.4);
       
       /* Theme Colors from results */
-      --bg-loneliness: linear-gradient(180deg, #0b1838 0%, #4d4177 85%, #7a0d46 100%);
-      --bg-stress: linear-gradient(180deg, #7a0d46 0%, #AA0235 15%, #030206 85%, #060609 100%);
-      --bg-burnout: linear-gradient(180deg, #060609 0%, #090b0c 15%, #2f3559 85%, #6a6f93 100%);
-      --bg-insecurity: linear-gradient(180deg, #6a6f93 0%, #cac9c7 15%, #9b8786 100%);
+      --bg-loneliness: linear-gradient(rgba(11, 24, 56, 0.8), rgba(77, 65, 119, 0.8)), 
+                        url('https://i.pinimg.com/1200x/35/6b/43/356b43419bd656fb30b0aa5d79bc7d94.jpg');
+      --bg-stress: linear-gradient(rgba(170, 2, 53, 0.8), rgba(3, 2, 6, 0.8)), 
+                     url('https://i.pinimg.com/474x/32/9a/c6/329ac65902bd642bfd6b8ae7a229f975.jpg');
+      --bg-burnout: linear-gradient(rgba(9, 11, 12, 0.8), rgba(47, 53, 89, 0.8)), 
+                      url('https://i.pinimg.com/1200x/d1/50/22/d150221f81710a582e740917230d3eea.jpg');
+      --bg-insecurity: linear-gradient(rgba(202, 201, 199, 0.8), rgba(155, 135, 134, 0.8)), 
+                         url('https://i.pinimg.com/736x/87/b1/85/87b1859738699ed2c846b115db3541e2.jpg');
     }
 
     .lonely-title { font-family: 'ChildrenSignature', cursive !important; font-weight: normal !important; font-size: 5rem !important; line-height: 1.2; }
@@ -32,9 +41,15 @@
     .insecure-title { font-family: 'MyUglyHandwriting', cursive !important; font-weight: normal !important; font-size: 5rem !important; line-height: 1.2; }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body, p, span, li, button, input, textarea, .description, .content {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 400;
+    }
 
     body {
       font-family: 'Nunito', sans-serif;
+      font-weight: 400;
       color: var(--text-main);
       background: #fdfdfd;
       background-attachment: fixed;
@@ -67,7 +82,7 @@
     .nav-links a {
       text-decoration: none;
       color: var(--text-main);
-      font-weight: 700;
+      font-weight: 400;
       font-size: 0.95rem;
       text-transform: lowercase;
       padding: 8px 15px;
@@ -86,7 +101,7 @@
     /* CONTAINER */
     main {
       max-width: 1200px;
-      margin: 70px auto 30px;
+      margin: 0 auto 30px;
       padding: 0 20px;
     }
 
@@ -98,9 +113,30 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    h1, h2, h3 { font-family: 'Indie Flower', cursive; margin-bottom: 20px; }
+    h1, h2, h3, h4, .section-title, .page-title, .shelf-title { font-family: 'Pagkaki', sans-serif; margin-bottom: 20px; }
     .section-header { text-align: center; margin-bottom: 40px; }
     .section-header p { opacity: 0.7; font-style: italic; }
+
+    /* FULL-SCREEN SECTION BACKGROUNDS */
+    #public, #wellness {
+      width: 100vw;
+      position: relative;
+      left: 50%;
+      right: 50%;
+      margin-left: -50vw;
+      margin-right: -50vw;
+      padding-top: 100px;
+      padding-bottom: 80px;
+      background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), 
+                  url('https://i.pinimg.com/originals/19/39/41/19394175ada0a4690cc5f1b189337f17.gif');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+    }
+
+    #public .section-header h1, #public .section-header p,
+    #wellness .section-header h1, #wellness .section-header p { color: #ffffff; }
 
     /* PUBLIC LIBRARY / GARDEN GRID */
     .letter-grid {
@@ -117,7 +153,7 @@
       border: none;
       padding: 14px 35px;
       border-radius: 30px;
-      font-weight: 800;
+      font-weight: 400;
       cursor: pointer;
       transition: all 0.3s;
       font-size: 1rem;
@@ -195,13 +231,13 @@
       font-size: 0.65rem;
       text-transform: uppercase;
       letter-spacing: 1px;
-      font-weight: 800;
+      font-weight: 400;
       color: #007A82;
       margin-bottom: 10px;
     }
 
     .envelope-title {
-      font-family: 'Indie Flower', cursive;
+      font-family: 'Nunito', sans-serif;
       font-size: 1.25rem;
       line-height: 1.2;
       margin-bottom: 10px;
@@ -251,7 +287,7 @@
       color: white;
       border: none;
       border-radius: 15px;
-      font-weight: 800;
+      font-weight: 400;
       cursor: pointer;
       transition: all 0.3s;
     }
@@ -293,14 +329,16 @@
     .modal-body p { line-height: 1.8; white-space: pre-wrap; color: #444; margin-bottom: 30px; }
     
     /* WELLNESS SECTION */
-    #wellness { padding-top: 0; background: #0b1838; }
-    #wellness .section-header { padding-top: 80px; color: #c8ddf5; margin-bottom: 0; }
+    #wellness .section-header { padding-top: 0; margin-bottom: 0; }
     .wellness-section {
       position: relative;
       margin-bottom: 0;
       padding: 120px 40px;
       border-radius: 0;
       text-align: center;
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
       overflow: hidden;
       box-shadow: none;
       /* Seamless full-width landscape breakout */
@@ -309,10 +347,10 @@
       margin-left: -50vw;
     }
 
-    .wellness-section.theme-loneliness { background: var(--bg-loneliness); color: #c8ddf5; }
-    .wellness-section.theme-stress { background: var(--bg-stress); color: #fce4ec; }
-    .wellness-section.theme-burnout { background: var(--bg-burnout); color: #dcd5e5; }
-    .wellness-section.theme-insecurity { background: var(--bg-insecurity); color: #333; }
+    .wellness-section.theme-loneliness { background-image: var(--bg-loneliness); color: #c8ddf5; }
+    .wellness-section.theme-stress { background-image: var(--bg-stress); color: #fce4ec; }
+    .wellness-section.theme-burnout { background-image: var(--bg-burnout); color: #dcd5e5; }
+    .wellness-section.theme-insecurity { background-image: var(--bg-insecurity); color: #333; }
 
     .wellness-title { font-size: 3.5rem; font-weight: 800; margin-bottom: 20px; }
     .wellness-desc { font-size: 1.25rem; max-width: 800px; margin: 0 auto 50px; line-height: 1.7; opacity: 0.9; }
@@ -320,22 +358,26 @@
     /* BOOKSHELF STYLES */
     .bookshelf-container { width: 100%; margin-top: 40px; perspective: 1000px; }
     .shelf-title { font-family: 'Nunito', sans-serif; font-size: 1.6rem; font-weight: 800; margin-bottom: 30px; }
-    .bookshelf { display: flex; justify-content: center; align-items: flex-end; gap: 8px; height: 380px; padding: 20px; }
+    .bookshelf { display: flex; justify-content: center; align-items: flex-end; gap: 1px; height: 420px; padding: 20px; border-bottom: 16px solid rgba(0,0,0,0.15); }
     
     .book-card {
-      position: relative; width: 50px; height: 320px; background: rgba(255, 255, 255, 0.15); border-radius: 12px;
-      overflow: hidden; display: flex; transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s ease, box-shadow 0.3s ease;
-      cursor: pointer; border: 1px solid rgba(255, 255, 255, 0.3); box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      position: relative; background: rgba(255, 255, 255, 0.15); border-radius: 0;
+      overflow: hidden; display: flex; 
+      transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+      cursor: pointer; border: 1px solid rgba(0, 0, 0, 0.25); 
+      box-shadow: 1px 0 3px rgba(0,0,0,0.3);
     }
-    .book-card:hover { width: 580px; transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+    .book-card:hover { width: 580px !important; transform: translateY(-25px) rotate(-1.5deg) scale(1.02); box-shadow: 0 25px 50px rgba(0,0,0,0.4); z-index: 100; }
     .book-side { height: 100%; flex-shrink: 0; }
-    .book-front { width: 220px; background-size: cover; background-position: center; border-right: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; padding: 20px; text-align: center; }
+    .book-front { width: 220px; background-size: cover; background-position: center; border-right: 2px solid rgba(0,0,0,0.2); display: flex; align-items: center; justify-content: center; padding: 20px; text-align: center; position: relative; }
+    .book-front::after, .book-spine::after { content: ""; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.12'/%3E%3C/svg%3E"); pointer-events: none; }
     .book-front h4 { color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.5); font-size: 1.2rem; margin: 0; font-weight: 800; line-height: 1.2; }
-    .book-spine { width: 50px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.1); }
+    .book-spine { width: 100%; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.1); position: relative; box-shadow: inset 5px 0 10px rgba(0,0,0,0.1), inset -5px 0 10px rgba(0,0,0,0.1); }
     .book-spine-text { writing-mode: vertical-rl; text-orientation: mixed; transform: rotate(180deg); font-weight: 700; font-size: 0.85rem; letter-spacing: 1px; white-space: nowrap; opacity: 0.9; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.3); }
     .book-info { 
-      width: 310px; padding: 25px; text-align: left; background: rgba(255, 255, 255, 0.4); 
-      backdrop-filter: blur(10px); display: flex; flex-direction: column; justify-content: center;
+      width: 310px; padding: 25px; text-align: left; background: #fdfaf0; 
+      color: #333; border-left: 1px solid rgba(0,0,0,0.1);
+      display: flex; flex-direction: column; justify-content: center;
     }
     .book-info .type { font-size: 0.7rem; text-transform: uppercase; font-weight: 800; letter-spacing: 2px; margin-bottom: 8px; opacity: 0.6; }
     .book-info h3 { margin: 0 0 12px 0; font-size: 1.2rem; }
@@ -438,6 +480,7 @@
         <div class="wellness-decor" id="decor-loneliness"></div>
         <h2 class="wellness-title lonely-title">Lonely</h2>
         <p class="wellness-desc" id="desc-loneliness"></p>
+
         <div class="bookshelf-container"><div class="shelf-title">A Library for Your Lonely Heart</div><div class="bookshelf" id="shelf-loneliness"></div></div>
       </div>
 
@@ -481,7 +524,7 @@
     // INITIAL DATA
     const categoryThemes = {
       loneliness: {
-        explanation: "You may feel disconnected or misunderstood by those around you. Like a vast, quiet, Cosmic Sky, your feelings are deep and waiting for a friendly breeze to bridge the distance.",
+        explanation: "Loneliness is an unpleasant emotional response to perceived or actual isolation. Loneliness has been described as social pain, a psychological mechanism that motivates individuals to seek social connections. This condition is frequently associated with a perceived lack of emotional connection and intimacy.",
         decorType: 'cloud', decorCount: 8,
         recommendations: [
           { title: "The Secret Garden", type: "Book", summary: "Mary Lennox, a sour-tempered orphan, discovers a locked garden. Alongside new friends, she finds that life can bloom again through connection and nature." },
@@ -491,7 +534,7 @@
         ]
       },
       stress: {
-        explanation: "You are navigating significant pressure right now. Your energy is buzzing like a digital city; it's vibrant, but it's okay to find a quiet corner to unplug for a while.",
+        explanation: "Stress can be defined as a state of worry or mental tension caused by a difficult situation. Stress is a natural human response that prompts us to address challenges and threats in our lives. Everyone experiences stress to some degree. The way we respond to stress, however, makes a big difference to our overall well-being.",
         decorType: 'bubble', decorCount: 20,
         recommendations: [
           { title: "The Midnight Library", type: "Book", summary: "Nora Seed finds herself in a mystical library where every book represents a version of the life she could have lived based on different decisions." },
@@ -500,7 +543,7 @@
         ]
       },
       burnout: {
-        explanation: "Your energy reserves are low from pushing too hard. You're in the gentle, hazy space between day and rest. Prioritizing yourself isn't a luxury—it's how you shine again.",
+        explanation: "Burnout is a term used to describe a state of physical, mental and emotional exhaustion, often related to workplace stress. While it’s not classified as a mental health condition, it’s closely linked to our mental health.",
         decorType: 'glow', decorCount: 5,
         recommendations: [
           { title: "The Buried Giant", type: "Book", summary: "Axl and Beatrice set out to find their son through a mystical amnesiac mist, exploring the tension between remembering and choosing to forget." },
@@ -510,7 +553,7 @@
         ]
       },
       insecurity: {
-        explanation: "You often find yourself doubting your worth. Like a delicate mirror, you reflect beauty you don't always see in yourself. Be gentle with your heart today.",
+        explanation: "Insecurity is the emotion associated with a lack of confidence within oneself. It is often associated with feelings of fear and uncertainty, especially surrounding one's abilities.",
         decorType: 'sparkle', decorCount: 25,
         recommendations: [
           { title: "The Boy, the Mole, the Fox & the Horse", type: "Book", summary: "A gentle tale of four unlikely friends sharing lessons about kindness, courage, and the realization that you are enough just as you are." },
@@ -574,10 +617,16 @@
       books.forEach((item, index) => {
         const card = document.createElement('div');
         card.className = 'book-card';
+        
+        const randomWidth = 45 + Math.floor(Math.random() * 25); // 45px to 70px
+        const randomHeight = 310 + Math.floor(Math.random() * 40); // 310px to 350px
+        card.style.width = `${randomWidth}px`;
+        card.style.height = `${randomHeight}px`;
+
         const grad = getPlaceholderGradient(index, category);
         card.innerHTML = `
           <div class="book-side book-front" style="background: ${grad}"><h4>${item.title}</h4></div>
-          <div class="book-side book-spine" style="background: ${grad}; filter: brightness(0.85);"><div class="book-spine-text">${item.title}</div></div>
+          <div class="book-side book-spine" style="background: ${grad}; filter: brightness(0.85); width: ${randomWidth}px;"><div class="book-spine-text">${item.title}</div></div>
           <div class="book-side book-info"><div class="type">${item.type}</div><h3>${item.title}</h3><p>${item.summary}</p></div>`;
         shelf.appendChild(card);
       });
@@ -664,7 +713,7 @@
         <div style="font-size: 0.8rem; opacity: 0.5; margin-bottom: 20px;">${new Date(letter.timestamp).toLocaleDateString()}</div>
         <h2>${letter.title}</h2>
         <p>${letter.content}</p>
-        <div style="text-align: right; font-family: 'Indie Flower', cursive; font-size: 1.2rem;">— ${letter.author}</div>
+        <div style="text-align: right; font-family: 'Nunito', sans-serif; font-size: 1.2rem;">— ${letter.author}</div>
       `;
       modal.style.display = 'flex';
     }

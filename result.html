@@ -5,15 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Your Results</title>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./fonts/children-signature/stylesheet.css">
-  <link rel="stylesheet" href="./fonts/tommys-first-alphabet/stylesheet.css">
-  <link rel="stylesheet" href="./fonts/arsenale-white/stylesheet.css">
-  <link rel="stylesheet" href="./fonts/my-ugly-handwriting/stylesheet.css">
+  <link rel="stylesheet" href="ChildrenSignature/stylesheet.css">
+  <link rel="stylesheet" href="TommysFirstAlphabet/stylesheet.css">
+  <link rel="stylesheet" href="ArsenaleWhite/stylesheet.css">
+  <link rel="stylesheet" href="MyUglyHandwriting/stylesheet.css">
   <style>
+    @font-face {
+      font-family: 'Pagkaki';
+      src: url('Pagkaki/Pagkaki.ttf') format('truetype');
+    }
+
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { width: 100%; min-height: 100vh; overflow-x: hidden; scroll-behavior: smooth; margin: 0; padding: 0; }
+
+    body, p, span, li, button, input, textarea, .description, .content {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 400;
+    }
+
     body {
-      font-family: 'Nunito', 'Segoe UI', sans-serif;
+      font-family: 'Nunito', sans-serif;
       color: #1a1a1a;
       background: #000;
       display: flex;
@@ -23,28 +34,62 @@
       transition: background 1.5s ease;
     }
 
+    h1, h2, h3, h4, .section-title, .page-title, .shelf-title { font-family: 'Pagkaki', sans-serif; }
+
     .lonely-title { font-family: 'ChildrenSignature', cursive !important; font-weight: normal !important; font-size: 5.5rem !important; letter-spacing: normal !important; line-height: 1.1; }
     .stressed-title { font-family: 'TommysFirstAlphabet', cursive !important; font-weight: normal !important; font-size: 5.5rem !important; letter-spacing: normal !important; line-height: 1.1; }
     .burntout-title { font-family: 'ArsenaleWhite', cursive !important; font-weight: normal !important; font-size: 5.5rem !important; letter-spacing: normal !important; line-height: 1.1; }
     .insecure-title { font-family: 'MyUglyHandwriting', cursive !important; font-weight: normal !important; font-size: 5.5rem !important; letter-spacing: normal !important; line-height: 1.1; }
 
     /* THEME: Loneliness */
-    body.theme-loneliness { background: linear-gradient(180deg, #0b1838 0%, #4d4177 100%); color: #c8ddf5; }
+    body.theme-loneliness { 
+      background-image: linear-gradient(rgba(11, 24, 56, 0.8), rgba(77, 65, 119, 0.8)), 
+                        url('https://i.pinimg.com/1200x/35/6b/43/356b43419bd656fb30b0aa5d79bc7d94.jpg');
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-attachment: fixed;
+      background-size: cover;
+      color: #c8ddf5; 
+    }
     body.theme-loneliness .result-bar-fill { background: linear-gradient(90deg, #3a60a0, #88a5e0); box-shadow: 0 0 15px rgba(136, 165, 224, 0.4); }
     body.theme-loneliness .dominant-category { color: #c8ddf5; text-shadow: 0 0 15px rgba(200, 221, 245, 0.3); }
     
     /* THEME: Stress */
-    body.theme-stress { background: linear-gradient(135deg, #AA0235 0%, #030206 100%); color: #fce4ec; }
+    body.theme-stress { 
+      background-image: linear-gradient(rgba(170, 2, 53, 0.8), rgba(3, 2, 6, 0.8)), 
+                        url('https://i.pinimg.com/474x/32/9a/c6/329ac65902bd642bfd6b8ae7a229f975.jpg');
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-attachment: fixed;
+      background-size: cover;
+      color: #fce4ec; 
+    }
     body.theme-stress .result-bar-fill { background: linear-gradient(90deg, #69021E, #710755); box-shadow: 0 0 15px rgba(113, 7, 85, 0.4); }
     body.theme-stress .dominant-category { color: #AA0235; text-shadow: 0 0 15px rgba(170, 2, 53, 0.3); }
 
     /* THEME: Burnout */
-    body.theme-burnout { background: linear-gradient(135deg, #090b0c 0%, #2f3559 100%); color: #dcd5e5; }
+    body.theme-burnout { 
+      background-image: linear-gradient(rgba(9, 11, 12, 0.8), rgba(47, 53, 89, 0.8)), 
+                        url('https://i.pinimg.com/1200x/d1/50/22/d150221f81710a582e740917230d3eea.jpg');
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-attachment: fixed;
+      background-size: cover;
+      color: #dcd5e5; 
+    }
     body.theme-burnout .result-bar-fill { background: linear-gradient(90deg, #7272b0, #b7a8bd); box-shadow: 0 0 15px rgba(183, 168, 189, 0.4); }
     body.theme-burnout .dominant-category { color: #dcd5e5; text-shadow: 0 0 15px rgba(220, 213, 229, 0.3); }
 
     /* THEME: Insecurity */
-    body.theme-insecurity { background: linear-gradient(135deg, #cac9c7 0%, #9b8786 100%); color: #333; }
+    body.theme-insecurity { 
+      background-image: linear-gradient(rgba(202, 201, 199, 0.8), rgba(155, 135, 134, 0.8)), 
+                        url('https://i.pinimg.com/736x/87/b1/85/87b1859738699ed2c846b115db3541e2.jpg');
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-attachment: fixed;
+      background-size: cover;
+      color: #333; 
+    }
     body.theme-insecurity .result-bar-fill { background: linear-gradient(90deg, #dc571f, #b22231); box-shadow: 0 0 15px rgba(178, 34, 49, 0.4); }
     body.theme-insecurity .dominant-category { color: #dc571f; text-shadow: 0 2px 5px rgba(0,0,0,0.1); }
 
@@ -116,39 +161,28 @@
       display: flex;
       justify-content: center;
       align-items: flex-end;
-      gap: 8px;
-      height: 380px;
+      gap: 1px;
+      height: 420px;
       padding: 20px;
+      border-bottom: 16px solid rgba(0,0,0,0.15);
     }
     .book-card {
-      position: relative;
-      width: 50px;
-      height: 320px;
-      background: rgba(255, 255, 255, 0.15);
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex;
-      transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s ease, box-shadow 0.3s ease;
-      cursor: pointer;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      position: relative; background: rgba(255, 255, 255, 0.15); border-radius: 0;
+      overflow: hidden; display: flex; 
+      transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+      cursor: pointer; border: 1px solid rgba(0, 0, 0, 0.25); 
+      box-shadow: 1px 0 3px rgba(0,0,0,0.3);
     }
-    .book-card:hover {
-      width: 580px;
-      transform: translateY(-10px);
-      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-    }
+    .book-card:hover { width: 580px !important; transform: translateY(-25px) rotate(-1.5deg) scale(1.02); box-shadow: 0 25px 50px rgba(0,0,0,0.4); z-index: 100; }
     .book-side { height: 100%; flex-shrink: 0; }
-    .book-front { width: 220px; background-size: cover; background-position: center; border-right: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; padding: 20px; text-align: center; }
+    .book-front { width: 220px; background-size: cover; background-position: center; border-right: 2px solid rgba(0,0,0,0.2); display: flex; align-items: center; justify-content: center; padding: 20px; text-align: center; position: relative; }
+    .book-front::after, .book-spine::after { content: ""; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.12'/%3E%3C/svg%3E"); pointer-events: none; }
     .book-front h4 { color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.5); font-size: 1.2rem; margin: 0; font-weight: 800; line-height: 1.2; }
-    .book-spine { width: 50px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.1); }
+    .book-spine { width: 100%; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.1); position: relative; box-shadow: inset 5px 0 10px rgba(0,0,0,0.1), inset -5px 0 10px rgba(0,0,0,0.1); }
     .book-spine-text { writing-mode: vertical-rl; text-orientation: mixed; transform: rotate(180deg); font-weight: 700; font-size: 0.85rem; letter-spacing: 1px; white-space: nowrap; opacity: 0.9; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.3); }
     .book-info { 
-      width: 310px; 
-      padding: 25px; 
-      text-align: left; 
-      background: rgba(255, 255, 255, 0.4); 
-      backdrop-filter: blur(10px);
+      width: 310px; padding: 25px; text-align: left; background: #fdfaf0; 
+      color: #333; border-left: 1px solid rgba(0,0,0,0.1);
       display: flex; flex-direction: column; justify-content: center;
     }
     .book-info .type { font-size: 0.7rem; text-transform: uppercase; font-weight: 800; letter-spacing: 2px; margin-bottom: 8px; opacity: 0.6; }
@@ -168,7 +202,7 @@
       gap: 25px;
     }
     .invitation-text {
-      font-family: 'Indie Flower', cursive;
+      font-family: 'Nunito', sans-serif;
       font-size: 1.7rem;
       line-height: 1.5;
       max-width: 650px;
@@ -201,12 +235,11 @@
       pointer-events: none;
     }
 
-    @media (max-width: 768px) {
-      .bookshelf { height: auto; flex-wrap: wrap; gap: 15px; }
-      .book-card { width: 100%; height: 120px; }
-      .book-card:hover { width: 100%; height: 350px; flex-direction: column; }
+    @media (max-width: 600px) {
+      .bookshelf { height: auto; flex-wrap: wrap; }
+      .book-card { width: 100%; height: 80px; }
+      .book-card:hover { height: 300px; width: 100%; flex-direction: column; }
       .book-spine { display: none; }
-      .book-front, .book-info { width: 100%; height: 50%; }
     }
 
     /* DECORATIONS */
@@ -264,7 +297,7 @@
     const categoryThemes = {
       loneliness: {
         title: "Lonely",
-        explanation: "You may feel disconnected or misunderstood by those around you. Like a vast, quiet sky, your feelings are deep and waiting for a friendly breeze to bridge the distance.",
+        explanation: "Loneliness is an unpleasant emotional response to perceived or actual isolation. Loneliness has been described as social pain, a psychological mechanism that motivates individuals to seek social connections. This condition is frequently associated with a perceived lack of emotional connection and intimacy.",
         decor: () => createElements('cloud', 5),
         recommendations: [
           { title: "The Secret Garden", type: "Book", summary: "Mary Lennox, a sour-tempered orphan, discovers a locked garden. Alongside new friends, she finds that life can bloom again through connection and nature." },
@@ -275,7 +308,7 @@
       },
       stress: {
         title: "Stressed",
-        explanation: "You are navigating significant pressure right now. Your energy is buzzing like a digital city; it's vibrant, but it's okay to find a quiet corner to unplug for a while.",
+        explanation: "Stress can be defined as a state of worry or mental tension caused by a difficult situation. Stress is a natural human response that prompts us to address challenges and threats in our lives. Everyone experiences stress to some degree. The way we respond to stress, however, makes a big difference to our overall well-being.",
         decor: () => createElements('bubble', 15),
         recommendations: [
           { title: "The Midnight Library", type: "Book", summary: "Nora Seed finds herself in a mystical library where every book represents a version of the life she could have lived based on different decisions." },
@@ -285,7 +318,7 @@
       },
       burnout: {
         title: "Burnt Out",
-        explanation: "Your energy reserves are low from pushing too hard. You're in the gentle, hazy space between day and rest. Prioritizing yourself isn't a luxury—it's how you shine again.",
+        explanation: "Burnout is a term used to describe a state of physical, mental and emotional exhaustion, often related to workplace stress. While it’s not classified as a mental health condition, it’s closely linked to our mental health.",
         decor: () => createElements('glow', 3),
         recommendations: [
           { title: "The Buried Giant", type: "Book", summary: "Axl and Beatrice set out to find their son through a mystical amnesiac mist, exploring the tension between remembering and choosing to forget." },
@@ -296,7 +329,7 @@
       },
       insecurity: {
         title: "Insecure",
-        explanation: "You often find yourself doubting your worth. Like a delicate mirror, you reflect beauty you don't always see in yourself. Be gentle with your heart today.",
+        explanation: "Insecurity is the emotion associated with a lack of confidence within oneself. It is often associated with feelings of fear and uncertainty, especially surrounding one's abilities.",
         decor: () => createElements('sparkle', 20),
         recommendations: [
           { title: "The Boy, the Mole, the Fox & the Horse", type: "Book", summary: "A gentle tale of four unlikely friends sharing lessons about kindness, courage, and the realization that you are enough just as you are." },
@@ -328,13 +361,17 @@
         const card = document.createElement('div');
         card.className = 'book-card';
         
-        const gradient = getPlaceholderGradient(index, category);
-        
+        const randomWidth = 45 + Math.floor(Math.random() * 25); // 45px to 70px
+        const randomHeight = 310 + Math.floor(Math.random() * 40); // 310px to 350px
+        card.style.width = `${randomWidth}px`;
+        card.style.height = `${randomHeight}px`;
+
+        const grad = getPlaceholderGradient(index, category);
         card.innerHTML = `
-          <div class="book-side book-front" style="background: ${gradient}">
+          <div class="book-side book-front" style="background: ${grad}">
             <h4>${item.title}</h4>
           </div>
-          <div class="book-side book-spine" style="background: ${gradient}; filter: brightness(0.85);">
+          <div class="book-side book-spine" style="background: ${grad}; filter: brightness(0.85); width: ${randomWidth}px;">
             <div class="book-spine-text">${item.title}</div>
           </div>
           <div class="book-side book-info">

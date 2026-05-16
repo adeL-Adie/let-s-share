@@ -6,12 +6,22 @@
   <title>It's time to understand yourself better</title>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
   <style>
+    @font-face {
+      font-family: 'Pagkaki';
+      src: url('Pagkaki/Pagkaki.ttf') format('truetype');
+    }
+
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body { width: 100%; height: 100vh; overflow: hidden; scroll-behavior: smooth; }
 
+    body, p, span, li, button, input, textarea, .description, .content {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 400;
+    }
+
     body {
-      font-family: 'Nunito', 'Segoe UI', sans-serif;
+      font-family: 'Nunito', sans-serif;
       color: #e0e6ed;
       background: #050a12;
       display: flex;
@@ -21,6 +31,8 @@
       height: 100vh;
       overflow: hidden;
     }
+
+    h1, h2, h3, h4, .section-title, .page-title { font-family: 'Pagkaki', sans-serif; }
 
     /* QUIZ PART */
     #quiz-part {
@@ -137,7 +149,7 @@
       margin-bottom: 25px;
       color: #ffffff;
       line-height: 1.4;
-      font-family: 'pagkaki', sans-serif;
+      font-family: 'Nunito', sans-serif;
       text-shadow: 0 2px 10px rgba(0,0,0,0.3);
     }
     .answer-options {
