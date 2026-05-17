@@ -520,6 +520,10 @@
     </div>
   </div>
 
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
   <script>
     // INITIAL DATA
     const categoryThemes = {
@@ -578,7 +582,24 @@
       { id: 4, title: "Ashamed of telling people", author: "Anonymous", tag: "loneliness", content: "I think maybe one of the main reasons I choose to suffer alone is the pain of losing them. I lost the most beautiful part of my life, lost the energy, the positive thoughts, lost the beauty used to surround me. I followed them and left them behind thinking one day I will come back, but it's too late. The most painful part about it is that they are still there but they aren't mine any longer. I don't have a chance to visit them one more time. And the pain never stopped growing, it just ate me little by little, days to days. Not a single day, a minute, a second that I stopped thinking about them. And again, I feel ashamed of telling people about this. I thought that they would think that this is ridiculous, and not worth crying about.", timestamp: Date.now() - 30000 }
     ];
 
-    let letters = JSON.parse(localStorage.getItem('letters_data')) || defaultLetters;
+    // --- FIREBASE CONFIGURATION ---
+    // Replace these placeholders with your actual Firebase project keys
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT_ID.appspot.com",
+      messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+    const lettersRef = db.collection('public_letters');
+
+    // Global array to store combined letters (Remote + Default)
+    let allLetters = [...defaultLetters];
 
     // SECTION NAVIGATION
     function showSection(id) {
@@ -595,7 +616,7 @@
         navLinks[1].classList.add('active');
       }
 
-      if (id === 'public') renderLetters(letters, 'publicGrid');
+      if (id === 'public') renderLetters(allLetters, 'publicGrid');
     }
 
     function initWellness() {
@@ -699,8 +720,11 @@
     // SUBMIT LETTER
     function saveLetter(e) {
       e.preventDefault();
+      const submitBtn = e.target.querySelector('.submit-btn');
+      submitBtn.disabled = true;
+      submitBtn.innerText = 'Sending...';
+
       const newLetter = {
-        id: Date.now(),
         title: document.getElementById('letterTitle').value,
         author: document.getElementById('letterAuthor').value || 'Anonymous',
         tag: document.getElementById('letterTag').value,
@@ -708,17 +732,26 @@
         timestamp: Date.now()
       };
 
-      letters.push(newLetter);
-      localStorage.setItem('letters_data', JSON.stringify(letters));
-      
-      document.getElementById('letterForm').reset();
-      alert('Your letter has been sent to the public library.');
-      showSection('public');
+      // Save to Firestore
+      lettersRef.add(newLetter)
+        .then(() => {
+          document.getElementById('letterForm').reset();
+          alert('Your letter has been sent to the public library.');
+          showSection('public');
+        })
+        .catch((error) => {
+          console.error("Error adding letter: ", error);
+          alert('Something went wrong. Please try again.');
+        })
+        .finally(() => {
+          submitBtn.disabled = false;
+          submitBtn.innerText = 'Send into the Mailbox';
+        });
     }
 
     // MODAL LOGIC
     function openLetter(id) {
-      const letter = letters.find(l => l.id === id);
+      const letter = allLetters.find(l => l.id === id);
       if (!letter) return;
 
       const modal = document.getElementById('letterModal');
@@ -741,6 +774,23 @@
     // INIT
     window.onload = () => {
       initWellness();
+      
+      // Start Real-time listener for shared mailbox
+      lettersRef.orderBy('timestamp', 'desc').onSnapshot((snapshot) => {
+        const remoteLetters = [];
+        snapshot.forEach((doc) => {
+          remoteLetters.push({ id: doc.id, ...doc.data() });
+        });
+
+        // Combine with default letters (Keep defaults at the bottom/as starters)
+        allLetters = [...remoteLetters, ...defaultLetters];
+        
+        // Re-render if we are currently on the public screen
+        if (document.getElementById('public').classList.contains('active')) {
+          renderLetters(allLetters, 'publicGrid');
+        }
+      });
+
       const urlParams = new URLSearchParams(window.location.search);
       const section = urlParams.get('section') || 'public';
       showSection(section);
